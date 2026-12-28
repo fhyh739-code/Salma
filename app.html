@@ -2055,6 +2055,17 @@ setInterval(() => {
 }, 10000);
 
 render();
+async function checkSession() {
+  // غيّري كلمة supabase لو اسم المتغير عندك في الكود مختلف (مثلاً sb أو client)
+  const { data: { session } } = await supabase.auth.getSession();
+
+  if (!session) {
+    // إذا مفيش تسجيل دخول، يرجعه لصفحة الدخول
+    window.location.href = "index.html";
+  }
+}
+
+checkSession();
 })();
 </script>
 </body>
