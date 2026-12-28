@@ -71,10 +71,9 @@ a{color:var(--brass)}[hidden]{display:none!important}
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
-// ضع بيانات مشروعك هنا (مفتاح anon العام فقط، وليس service_role أبداً)
-const SUPABASE_URL = 'https://YOUR-PROJECT.supabase.co';
-const SUPABASE_KEY = 'YOUR-ANON-KEY';
-
+// ضع بيانات مشروعك هنا (مفتاح anon العام فقط، وليس service_role أبداً) 
+const SUPABASE_URL = 'https://awqtirlnwavypmrqevbh.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_5W1h--dQUOK965okEd-Zjg_DrWsZGLg';
 const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
