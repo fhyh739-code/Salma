@@ -1,183 +1,2024 @@
 <!doctype html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" data-theme="light">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>منظومة المعاملات</title>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>منظومة المعاملات — الإصدار المطور</title>
+<meta name="description" content="منظومة متكاملة لمتابعة معاملات الأغراض الشخصية عبر مراحل المطابقة والتنفيذ مع حساب الأرباح والتقارير والنسخ الاحتياطي.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b4f56'/%3E%3Cpath d='M7 22l6-6 4 4 8-10M19 10h6v6' stroke='white' stroke-width='2.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--t:#0b4f55;--bg:#f2f6f7;--card:#fff;--line:#d5e0e3;--ink:#10272c;--mute:#667c82}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans Arabic",system-ui,sans-serif;padding-bottom:90px}
-header{background:var(--card);border-bottom:1px solid var(--line);padding:calc(12px + env(safe-area-inset-top)) 16px 12px;font-weight:700;display:flex;justify-content:space-between}
-main{max-width:560px;margin:auto;padding:16px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px}
-label{display:block;font-weight:600;margin-top:10px}
-input,select,textarea,button{font:inherit;width:100%;min-width:0;padding:11px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
-input[type=date]{-webkit-appearance:none;appearance:none}
-button{cursor:pointer;font-weight:600;margin-top:10px}.main{background:var(--t);color:#fff}.del{color:#b91c1c;background:#fdecec}
-.link{width:auto;margin:0;padding:2px 10px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.grid .card{margin:0}.grid b{display:block;font-size:1.5rem}
-.profit{background:var(--t);color:#fff}
-small{color:var(--mute);display:block}
-nav{position:fixed;bottom:0;inset-inline:0;background:var(--card);border-top:1px solid var(--line);display:flex;padding:4px 4px calc(4px + env(safe-area-inset-bottom))}
-nav button{border:0;margin:0;padding:8px 0;font-size:.8rem;color:var(--mute)}nav .on{color:var(--t);background:#e5f1f2}
-img{max-width:100%;border-radius:10px}
-#msg{color:#b91c1c}[hidden]{display:none!important}
+:root{
+  color-scheme:light;
+  --bg:#f3f6f7;
+  --surface:#ffffff;
+  --surface-2:#f8fafb;
+  --surface-hover:#eff4f5;
+  --ink:#0f262c;
+  --ink-2:#354e55;
+  --mut:#647a80;
+  --line:#dce4e6;
+  --line-strong:#c5d2d5;
+  --pri:#0b4f56;
+  --pri-hover:#083d42;
+  --pri-soft:#e6f1f2;
+  --pri-ink:#ffffff;
+  --gold:#b58424;
+  --gold-soft:#fbf3e1;
+  --ok:#167940;
+  --ok-soft:#e7f6ed;
+  --blue:#1d4ed8;
+  --blue-soft:#eaf1fe;
+  --warn:#b45309;
+  --warn-soft:#fef3e2;
+  --bad:#b91c1c;
+  --bad-soft:#feecec;
+  --sidebar-bg:#0a3b41;
+  --sidebar-ink:#d8e7e9;
+  --sidebar-active:#ffffff;
+  --sidebar-active-ink:#0a3b41;
+  --shadow-sm:0 1px 2px rgba(15,38,44,.05);
+  --shadow:0 4px 14px rgba(15,38,44,.06);
+  --shadow-lg:0 18px 48px rgba(15,38,44,.16);
+  --r-sm:8px;
+  --r:12px;
+  --r-lg:16px;
+  --sidebar-w:248px;
+  --bottom-nav-h:68px;
+}
+
+html[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#0b1417;
+  --surface:#121f24;
+  --surface-2:#17272d;
+  --surface-hover:#1c3037;
+  --ink:#eaf2f3;
+  --ink-2:#c1d3d6;
+  --mut:#8aa2a7;
+  --line:#21353c;
+  --line-strong:#2f4952;
+  --pri:#2ea3ad;
+  --pri-hover:#3ab8c3;
+  --pri-soft:#16333a;
+  --pri-ink:#072023;
+  --gold:#e0b454;
+  --gold-soft:#2b2415;
+  --ok:#3ec174;
+  --ok-soft:#132b1f;
+  --blue:#6ea0ff;
+  --blue-soft:#14253e;
+  --warn:#f5ab45;
+  --warn-soft:#2e2212;
+  --bad:#f46b6b;
+  --bad-soft:#311618;
+  --sidebar-bg:#0e1b20;
+  --sidebar-ink:#b8ccd0;
+  --sidebar-active:#2ea3ad;
+  --sidebar-active-ink:#072023;
+  --shadow-sm:0 1px 3px rgba(0,0,0,.3);
+  --shadow:0 6px 18px rgba(0,0,0,.28);
+  --shadow-lg:0 20px 52px rgba(0,0,0,.5);
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html,body{direction:rtl;text-align:right;margin:0;padding:0;min-height:100%;background:var(--bg);color:var(--ink);font:14.5px/1.6 'IBM Plex Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+body{overflow-x:hidden}
+.num,td.num,th.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;padding:0}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--pri);outline-offset:2px}
+a{color:inherit;text-decoration:none}
+svg.ico{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+svg.ico.sm{width:15px;height:15px}
+svg.ico.lg{width:22px;height:22px}
+
+/* App Shell */
+.app{display:flex;min-height:100vh}
+.sidebar{
+  width:var(--sidebar-w);
+  flex:none;
+  background:var(--sidebar-bg);
+  color:var(--sidebar-ink);
+  display:flex;
+  flex-direction:column;
+  padding:18px 14px 16px;
+  position:sticky;
+  top:0;
+  height:100vh;
+  overflow-y:auto;
+  border-left:1px solid rgba(255,255,255,.06);
+  z-index:20;
+}
+.brand{display:flex;align-items:center;gap:11px;padding:4px 6px 18px;margin-bottom:8px;border-bottom:1px solid rgba(255,255,255,.1)}
+.brand-mark{
+  width:38px;height:38px;border-radius:11px;
+  background:linear-gradient(135deg,#1d8791,#0b4f56);
+  border:1px solid rgba(255,255,255,.18);
+  display:grid;place-items:center;color:#fff;flex:none;
+  box-shadow:0 4px 12px rgba(0,0,0,.22);
+}
+.brand-txt strong{display:block;font-size:15.5px;font-weight:700;color:#fff;line-height:1.25}
+.brand-txt span{display:block;font-size:11.5px;opacity:.72;margin-top:2px}
+.nav-grp{font-size:11px;font-weight:600;opacity:.55;padding:10px 10px 4px;letter-spacing:.02em}
+.nav-btn{
+  width:100%;display:flex;align-items:center;gap:10px;
+  padding:9.5px 12px;border-radius:10px;
+  color:var(--sidebar-ink);font-size:14px;font-weight:500;
+  margin-bottom:2px;transition:background .15s,color .15s,transform .12s;
+  text-align:right;
+}
+.nav-btn:hover{background:rgba(255,255,255,.08);color:#fff}
+.nav-btn.on{background:var(--sidebar-active);color:var(--sidebar-active-ink);font-weight:700;box-shadow:0 3px 10px rgba(0,0,0,.16)}
+.nav-btn.cta{
+  background:var(--gold);color:#fff;font-weight:700;margin:8px 0 10px;
+  box-shadow:0 4px 12px rgba(0,0,0,.18);
+}
+.nav-btn.cta:hover{filter:brightness(1.06);color:#fff}
+.nav-btn.cta.on{background:#fff;color:var(--sidebar-bg)}
+.nav-badge{
+  margin-right:auto;min-width:22px;height:20px;padding:0 6px;
+  border-radius:99px;font-size:11.5px;font-weight:700;
+  display:inline-grid;place-items:center;
+  background:rgba(255,255,255,.14);color:#fff;
+  font-variant-numeric:tabular-nums;
+}
+.nav-btn.on .nav-badge{background:var(--pri-soft);color:var(--pri)}
+html[data-theme="dark"] .nav-btn.on .nav-badge{background:rgba(7,32,35,.2);color:var(--sidebar-active-ink)}
+.sidebar-foot{margin-top:auto;padding-top:12px;border-top:1px solid rgba(255,255,255,.1);display:flex;gap:6px}
+.foot-btn{
+  flex:1;display:flex;align-items:center;justify-content:center;gap:6px;
+  padding:8px 6px;border-radius:9px;font-size:12.5px;
+  background:rgba(255,255,255,.07);color:var(--sidebar-ink);
+  transition:background .15s;
+}
+.foot-btn:hover{background:rgba(255,255,255,.15);color:#fff}
+
+/* Main */
+.main-wrap{flex:1;min-width:0;display:flex;flex-direction:column}
+.topbar{
+  display:none;
+  position:sticky;top:0;z-index:15;
+  background:var(--surface);border-bottom:1px solid var(--line);
+  padding:10px 14px;align-items:center;justify-content:space-between;gap:10px;
+}
+.topbar-brand{display:flex;align-items:center;gap:8px;font-weight:700;font-size:15px}
+.topbar-brand .brand-mark{width:30px;height:30px;border-radius:8px}
+.topbar-actions{display:flex;align-items:center;gap:6px}
+.main{width:100%;max-width:1180px;margin:0 auto;padding:24px 26px 40px;flex:1}
+
+/* Headings */
+.page-head{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:20px}
+.page-head h1{margin:0;font-size:23px;font-weight:700;line-height:1.3;letter-spacing:-.01em}
+.page-sub{margin:3px 0 0;color:var(--mut);font-size:13.5px}
+.head-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+
+/* Buttons */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  padding:9px 15px;border-radius:var(--r-sm);font-size:13.5px;font-weight:600;
+  border:1px solid var(--line);background:var(--surface);color:var(--ink);
+  box-shadow:var(--shadow-sm);transition:all .15s;white-space:nowrap;
+}
+.btn:hover{background:var(--surface-hover);border-color:var(--line-strong)}
+.btn:active{transform:translateY(1px)}
+.btn.pri{background:var(--pri);border-color:var(--pri);color:var(--pri-ink)}
+.btn.pri:hover{background:var(--pri-hover);border-color:var(--pri-hover)}
+.btn.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+.btn.ok:hover{filter:brightness(1.06)}
+.btn.danger{background:var(--bad-soft);border-color:transparent;color:var(--bad)}
+.btn.danger:hover{background:var(--bad);color:#fff}
+.btn.ghost{background:transparent;border-color:transparent;box-shadow:none;color:var(--ink-2)}
+.btn.ghost:hover{background:var(--surface-hover)}
+.btn.sm{padding:6px 11px;font-size:12.5px}
+.btn.icon{width:34px;height:34px;padding:0;border-radius:9px}
+.btn.full{width:100%}
+
+/* Cards */
+.card{
+  background:var(--surface);border:1px solid var(--line);
+  border-radius:var(--r);padding:18px;box-shadow:var(--shadow-sm);
+}
+.card+.card{margin-top:14px}
+.card-title{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 14px;font-size:15.5px;font-weight:700}
+.card-title .sub{font-size:12.5px;font-weight:400;color:var(--mut)}
+
+/* KPI Grid */
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:12px;margin-bottom:18px}
+.kpi{
+  text-align:right;
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--r);
+  padding:15px 16px;box-shadow:var(--shadow-sm);display:flex;flex-direction:column;gap:8px;
+  transition:transform .15s,border-color .15s;
+}
+.kpi:hover{transform:translateY(-1px);border-color:var(--line-strong)}
+.kpi.featured{
+  background:linear-gradient(135deg,var(--pri),#0d626a);
+  color:#fff;border-color:transparent;
+}
+html[data-theme="dark"] .kpi.featured{background:linear-gradient(135deg,#186168,#0e3d42);border-color:#267981}
+.kpi-top{display:flex;align-items:center;justify-content:space-between;gap:8px;color:var(--mut);font-size:12.5px;font-weight:500}
+.kpi.featured .kpi-top{color:rgba(255,255,255,.82)}
+.kpi-ico{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;background:var(--pri-soft);color:var(--pri)}
+.kpi-ico.blue{background:var(--blue-soft);color:var(--blue)}
+.kpi-ico.warn{background:var(--warn-soft);color:var(--warn)}
+.kpi-ico.ok{background:var(--ok-soft);color:var(--ok)}
+.kpi-ico.gold{background:var(--gold-soft);color:var(--gold)}
+.kpi.featured .kpi-ico{background:rgba(255,255,255,.16);color:#fff}
+.kpi-val{font-size:23px;font-weight:700;line-height:1.15;font-variant-numeric:tabular-nums}
+.kpi-foot{font-size:12px;color:var(--mut)}
+.kpi.featured .kpi-foot{color:rgba(255,255,255,.78)}
+
+/* Stage Pills Bar */
+.stage-tabs{display:flex;justify-content:flex-start;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.stage-tab{
+  display:inline-flex;align-items:center;gap:7px;padding:7px 14px;
+  border-radius:99px;font-size:13px;font-weight:600;
+  background:var(--surface);border:1px solid var(--line);color:var(--ink-2);
+  transition:all .15s;
+}
+.stage-tab:hover{border-color:var(--line-strong);background:var(--surface-hover)}
+.stage-tab.on{background:var(--pri);border-color:var(--pri);color:var(--pri-ink)}
+.stage-tab .cnt{
+  font-size:11.5px;padding:0 7px;border-radius:99px;
+  background:var(--surface-2);color:var(--mut);font-variant-numeric:tabular-nums;
+}
+.stage-tab.on .cnt{background:rgba(255,255,255,.22);color:var(--pri-ink)}
+
+/* Toolbar */
+.toolbar{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--r);
+  padding:12px;margin-bottom:14px;display:flex;flex-direction:column;gap:10px;
+}
+.toolbar-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.search-box{position:relative;flex:1;min-width:220px}
+.search-box svg{position:absolute;right:11px;top:50%;transform:translateY(-50%);color:var(--mut);pointer-events:none}
+.search-box input{padding-right:36px}
+.chips{display:flex;justify-content:flex-start;gap:6px;flex-wrap:wrap;align-items:center}
+.chip{
+  padding:5px 12px;border-radius:99px;font-size:12.5px;font-weight:600;
+  border:1px solid var(--line);background:var(--surface-2);color:var(--ink-2);
+  transition:all .15s;
+}
+.chip:hover{border-color:var(--line-strong)}
+.chip.on{background:var(--pri-soft);border-color:var(--pri);color:var(--pri)}
+.toolbar select{width:auto;min-width:140px}
+
+/* Inputs */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.field{display:flex;flex-direction:column;gap:5px}
+.field label{font-size:12.5px;font-weight:600;color:var(--ink-2)}
+.field .hint{font-size:11.5px;color:var(--mut);display:flex;justify-content:space-between}
+input,select,textarea{
+  width:100%;padding:9.5px 12px;border:1px solid var(--line-strong);
+  border-radius:var(--r-sm);background:var(--surface);color:var(--ink);
+  font-size:14px;transition:border-color .15s,box-shadow .15s;
+}
+input:hover,select:hover,textarea:hover{border-color:var(--mut)}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--pri);box-shadow:0 0 0 3px var(--pri-soft)}
+textarea{resize:vertical;min-height:80px}
+
+/* Segmented Radio Cards */
+.seg{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:8px}
+.seg label{
+  position:relative;display:flex;align-items:center;justify-content:center;gap:6px;
+  padding:9.5px 10px;border:1px solid var(--line-strong);border-radius:var(--r-sm);
+  background:var(--surface-2);color:var(--ink-2);font-size:13.5px;font-weight:600;
+  cursor:pointer;transition:all .15s;text-align:center;
+}
+.seg label:hover{border-color:var(--pri)}
+.seg input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.seg label:has(:checked){background:var(--pri-soft);border-color:var(--pri);color:var(--pri);box-shadow:inset 0 0 0 1px var(--pri)}
+
+/* Table */
+.table-wrap{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow-sm)}
+.table-scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13.5px;min-width:760px}
+thead th{
+  background:var(--surface-2);color:var(--mut);font-size:12px;font-weight:700;
+  text-align:right;padding:11px 14px;border-bottom:1px solid var(--line);white-space:nowrap;
+}
+tbody td{text-align:right;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:middle}
+tbody tr:last-child td{border-bottom:0}
+tbody tr[data-open]{cursor:pointer;transition:background .12s}
+tbody tr[data-open]:hover{background:var(--surface-hover)}
+.cust-cell{display:flex;align-items:center;gap:10px;text-align:right}
+.avatar{
+  width:34px;height:34px;border-radius:10px;flex:none;
+  display:grid;place-items:center;font-weight:700;font-size:13px;
+  color:#fff;
+}
+.cust-name{font-weight:700;color:var(--ink);display:block;line-height:1.25}
+.cust-meta{font-size:11.5px;color:var(--mut);font-variant-numeric:tabular-nums}
+.bank-inline{display:flex;align-items:center;gap:8px;white-space:nowrap}
+.bank-ic{
+  width:28px;height:28px;border-radius:8px;flex:none;
+  display:inline-grid;place-items:center;object-fit:contain;
+  font-weight:700;font-size:12px;background:var(--surface-2);
+  border:1px solid var(--line);color:var(--pri);overflow:hidden;
+}
+.bank-ic.lg{width:40px;height:40px;border-radius:10px;font-size:15px}
+img.bank-ic{padding:2px;background:#fff}
+
+/* Tags & Badges */
+.badge{
+  display:inline-flex;align-items:center;gap:5px;
+  padding:3px 9px;border-radius:99px;font-size:12px;font-weight:600;white-space:nowrap;
+}
+.badge::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.badge.match{background:var(--blue-soft);color:var(--blue)}
+.badge.run{background:var(--warn-soft);color:var(--warn)}
+.badge.done{background:var(--ok-soft);color:var(--ok)}
+.method-tag{
+  display:inline-flex;align-items:center;padding:2.5px 9px;border-radius:6px;
+  font-size:12px;font-weight:600;background:var(--surface-2);
+  border:1px solid var(--line);color:var(--ink-2);white-space:nowrap;
+}
+.pos{color:var(--ok);font-weight:700}
+.neg{color:var(--bad);font-weight:700}
+.mut{color:var(--mut)}
+
+/* Mobile Transaction Cards */
+.tx-cards{display:none;flex-direction:column;gap:10px}
+.tx-card{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--r);
+  padding:14px;box-shadow:var(--shadow-sm);cursor:pointer;transition:border-color .15s;
+}
+.tx-card:active{transform:scale(.995)}
+.tx-card-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.tx-card-mid{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:9px 0;border-top:1px dashed var(--line);border-bottom:1px dashed var(--line);font-size:12.5px}
+.tx-card-bot{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding-top:10px;text-align:center}
+.tx-card-bot .lbl{font-size:11px;color:var(--mut)}
+.tx-card-bot .val{font-size:13.5px;font-weight:700;font-variant-numeric:tabular-nums}
+
+/* View Switch */
+.view-toggle{display:flex;background:var(--surface-2);border:1px solid var(--line);border-radius:8px;padding:2px}
+.view-toggle button{padding:5px 9px;border-radius:6px;color:var(--mut);display:grid;place-items:center}
+.view-toggle button.on{background:var(--surface);color:var(--pri);box-shadow:var(--shadow-sm)}
+
+/* Empty State */
+.empty{padding:46px 20px;text-align:center}
+.empty-ico{width:54px;height:54px;border-radius:16px;margin:0 auto 12px;background:var(--pri-soft);color:var(--pri);display:grid;place-items:center}
+.empty h3{margin:0 0 6px;font-size:16.5px}
+.empty p{margin:0 auto 16px;color:var(--mut);font-size:13.5px;max-width:340px}
+
+/* Stepper */
+.stepper{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--r);
+  padding:16px 20px;margin-bottom:16px;overflow-x:auto;
+}
+.step{display:flex;align-items:center;gap:9px;flex:1;min-width:110px;position:relative}
+.step:not(:last-child)::after{
+  content:"";flex:1;height:2px;background:var(--line);margin:0 6px;border-radius:2px;min-width:18px;
+}
+.step.completed:not(:last-child)::after{background:var(--ok)}
+.step-dot{
+  width:30px;height:30px;border-radius:50%;flex:none;
+  display:grid;place-items:center;font-size:13px;font-weight:700;
+  background:var(--surface-2);border:2px solid var(--line);color:var(--mut);
+}
+.step.active .step-dot{background:var(--pri);border-color:var(--pri);color:#fff;box-shadow:0 0 0 4px var(--pri-soft)}
+.step.completed .step-dot{background:var(--ok);border-color:var(--ok);color:#fff}
+.step-lbl strong{display:block;font-size:13px;line-height:1.2;color:var(--ink)}
+.step-lbl span{display:block;font-size:11px;color:var(--mut)}
+.step:not(.active):not(.completed) .step-lbl strong{color:var(--mut)}
+
+/* Detail Layout */
+.detail-grid{display:grid;grid-template-columns:1.15fr 1fr;gap:16px;align-items:start}
+.info-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.info-item{background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:3px;min-width:0}
+.info-item.span2{grid-column:1 / -1}
+.info-item .k{font-size:11.5px;color:var(--mut);font-weight:500}
+.info-item .v{font-size:14px;font-weight:600;color:var(--ink);display:flex;align-items:center;justify-content:space-between;gap:6px;word-break:break-word}
+.copy-btn{color:var(--mut);padding:3px 5px;border-radius:6px;display:inline-grid;place-items:center;flex:none}
+.copy-btn:hover{background:var(--surface-hover);color:var(--pri)}
+
+/* Document Gallery & Upload */
+.doc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
+.doc-card{
+  position:relative;border:1px solid var(--line);border-radius:10px;overflow:hidden;
+  background:var(--surface-2);cursor:zoom-in;aspect-ratio:16/10;
+}
+.doc-card img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .2s}
+.doc-card:hover img{transform:scale(1.03)}
+.doc-cap{
+  position:absolute;inset-inline:0;bottom:0;
+  padding:6px 10px;font-size:12px;font-weight:600;color:#fff;
+  background:linear-gradient(transparent,rgba(0,0,0,.72));
+  display:flex;align-items:center;justify-content:space-between;
+}
+.upload-box{
+  position:relative;border:1.5px dashed var(--line-strong);border-radius:10px;
+  padding:14px;background:var(--surface-2);text-align:center;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
+  min-height:126px;cursor:pointer;transition:border-color .15s,background .15s;
+}
+.upload-box:hover{border-color:var(--pri);background:var(--pri-soft)}
+.upload-box input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer}
+.upload-box .preview{width:100%;height:108px;object-fit:cover;border-radius:7px;display:block}
+.upload-clear{
+  position:relative;z-index:2;margin-top:4px;font-size:12px;color:var(--bad);font-weight:600;
+  padding:2px 8px;border-radius:6px;background:var(--bad-soft);
+}
+
+/* Checklist */
+.check-list{display:flex;flex-direction:column;gap:8px;margin-bottom:14px}
+.check-item{
+  display:flex;align-items:center;justify-content:flex-start;text-align:right;gap:11px;padding:11px 13px;
+  border:1px solid var(--line);border-radius:10px;background:var(--surface-2);
+  cursor:pointer;transition:all .15s;font-size:13.5px;font-weight:500;
+}
+.check-item:hover{border-color:var(--pri)}
+.check-item:has(:checked){background:var(--ok-soft);border-color:var(--ok);color:var(--ink)}
+.check-item input{width:19px;height:19px;accent-color:var(--ok);flex:none;cursor:pointer}
+.progress{height:7px;border-radius:99px;background:var(--surface-2);border:1px solid var(--line);overflow:hidden;margin-bottom:12px}
+.progress > div{height:100%;background:linear-gradient(90deg,var(--pri),var(--ok));border-radius:99px;transition:width .25s ease}
+
+/* Live Calculator Panel */
+.calc-panel{margin-top:14px;display:grid;gap:10px}
+.calc-hero{
+  background:linear-gradient(135deg,var(--pri),#0d626a);
+  color:#fff;border-radius:var(--r);padding:16px 18px;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+}
+.calc-hero .lbl{font-size:12.5px;opacity:.85}
+.calc-hero .big{font-size:26px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.2}
+.calc-hero .eq{font-size:13px;opacity:.88;background:rgba(255,255,255,.15);padding:5px 10px;border-radius:8px;direction:ltr;font-variant-numeric:tabular-nums}
+.calc-rows{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--r);padding:12px 15px}
+.calc-row{display:flex;align-items:center;justify-content:space-between;padding:5px 0;font-size:13.5px;font-variant-numeric:tabular-nums}
+.calc-row+.calc-row{border-top:1px dashed var(--line)}
+.calc-row.net{border-top:2px solid var(--line-strong);margin-top:6px;padding-top:10px;font-size:16px;font-weight:700}
+.calc-meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+.calc-pill{font-size:12px;font-weight:600;padding:4px 10px;border-radius:99px;background:var(--surface);border:1px solid var(--line);color:var(--ink-2);font-variant-numeric:tabular-nums}
+
+/* Form Section Header */
+.form-sec{padding-bottom:16px;margin-bottom:16px;border-bottom:1px solid var(--line)}
+.form-sec:last-of-type{padding-bottom:0;margin-bottom:0;border-bottom:0}
+.form-sec-h{display:flex;align-items:center;gap:8px;font-size:14.5px;font-weight:700;margin-bottom:12px;color:var(--pri)}
+.form-sec-num{width:24px;height:24px;border-radius:7px;background:var(--pri-soft);color:var(--pri);display:grid;place-items:center;font-size:12.5px}
+
+/* Banks Grid */
+.bank-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.bank-card{
+  justify-content:flex-start;text-align:right;
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--r);
+  padding:14px;display:flex;align-items:center;gap:12px;text-align:right;
+  box-shadow:var(--shadow-sm);transition:all .15s;cursor:pointer;
+}
+.bank-card:hover{border-color:var(--pri);transform:translateY(-1px)}
+.bank-card.sel{border-color:var(--pri);background:var(--pri-soft)}
+.bank-card-info{min-width:0;flex:1;text-align:right}
+.bank-card-name{font-weight:700;font-size:14px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bank-card-sub{font-size:12px;color:var(--mut);margin-top:2px;font-variant-numeric:tabular-nums}
+
+/* Charts & Reports */
+.rep-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:16px;margin-top:14px}
+.bar-row{display:flex;align-items:center;gap:10px;padding:7px 0}
+.bar-row+.bar-row{border-top:1px dashed var(--line)}
+.bar-lbl{display:flex;align-items:center;gap:8px;width:195px;flex:none;font-size:13px;font-weight:600;min-width:0}
+.bar-lbl span.txt{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar-track{flex:1;height:12px;border-radius:99px;background:var(--surface-2);overflow:hidden;min-width:50px}
+.bar-fill{height:100%;border-radius:99px;background:linear-gradient(90deg,var(--pri),var(--ok));transition:width .35s ease}
+.bar-fill.neg{background:linear-gradient(90deg,#dc2626,#b91c1c)}
+.bar-val{min-width:92px;text-align:left;font-size:13px;font-weight:700;font-variant-numeric:tabular-nums}
+.donut-wrap{display:flex;align-items:center;justify-content:center;gap:22px;flex-wrap:wrap;padding:10px 0}
+.donut-legend{display:flex;flex-direction:column;gap:10px;min-width:140px}
+.legend-item{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:13px}
+.legend-dot{width:11px;height:11px;border-radius:3px;flex:none}
+
+/* Storage Meter */
+.meter{height:9px;border-radius:99px;background:var(--surface-2);border:1px solid var(--line);overflow:hidden;margin:8px 0 6px}
+.meter>div{height:100%;background:var(--pri);border-radius:99px;transition:width .3s}
+.meter>div.warn{background:var(--warn)}
+.meter>div.bad{background:var(--bad)}
+
+/* Lock Screen */
+.lock-screen{
+  position:fixed;inset:0;z-index:200;
+  background:radial-gradient(circle at 20% 20%,#166a73 0%,#09363c 55%,#051e22 100%);
+  display:grid;place-items:center;padding:20px;
+}
+.lock-box{
+  width:100%;max-width:340px;
+  background:rgba(255,255,255,.97);color:#0f262c;
+  border-radius:22px;padding:28px 24px;text-align:center;
+  box-shadow:0 24px 60px rgba(0,0,0,.42);
+}
+html[data-theme="dark"] .lock-box{background:#121f24;color:var(--ink);border:1px solid var(--line)}
+.lock-dots{display:flex;justify-content:center;gap:14px;margin:18px 0 22px;direction:ltr}
+.lock-dot{width:15px;height:15px;border-radius:50%;border:2px solid var(--line-strong);transition:all .15s}
+.lock-dot.on{background:var(--pri);border-color:var(--pri);transform:scale(1.1)}
+.lock-dots.shake{animation:shake .35s ease}
+@keyframes shake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;direction:ltr}
+.pad button{
+  height:58px;border-radius:14px;font-size:21px;font-weight:700;
+  background:var(--surface-2);border:1px solid var(--line);color:var(--ink);
+  transition:all .12s;
+}
+.pad button:hover{background:var(--pri-soft);border-color:var(--pri);color:var(--pri)}
+.pad button:active{transform:scale(.95)}
+.pad button.aux{font-size:13.5px;font-weight:600;color:var(--mut)}
+.lock-err{color:var(--bad);font-size:13px;font-weight:600;min-height:20px;margin-top:12px}
+
+/* Modals & Lightbox */
+.modal-bg{
+  position:fixed;inset:0;z-index:120;background:rgba(6,18,22,.62);
+  backdrop-filter:blur(4px);display:grid;place-items:center;padding:18px;
+  animation:fadeIn .15s ease;
+}
+.modal{
+  width:100%;max-width:440px;background:var(--surface);border:1px solid var(--line);
+  border-radius:var(--r-lg);padding:20px;box-shadow:var(--shadow-lg);
+}
+.modal h3{margin:0 0 8px;font-size:17px}
+.modal p{margin:0 0 18px;color:var(--ink-2);font-size:14px}
+.modal-actions{display:flex;gap:8px;justify-content:flex-end}
+.lightbox-bg{
+  position:fixed;inset:0;z-index:150;background:rgba(5,12,15,.9);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;
+}
+.lightbox-bg img{max-width:94vw;max-height:82vh;border-radius:12px;object-fit:contain;box-shadow:0 12px 40px rgba(0,0,0,.5)}
+.lightbox-bar{display:flex;align-items:center;gap:12px;margin-top:14px;color:#fff;font-size:14px}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+
+/* Toast */
+.toasts{position:fixed;bottom:20px;left:20px;z-index:250;display:flex;flex-direction:column;gap:8px;max-width:320px;pointer-events:none}
+.toast{
+  pointer-events:auto;display:flex;align-items:center;gap:9px;
+  padding:11px 14px;border-radius:11px;font-size:13.5px;font-weight:600;
+  background:#0f262c;color:#fff;box-shadow:var(--shadow-lg);
+  animation:slideIn .2s ease;
+}
+.toast.ok{background:#125c31}
+.toast.bad{background:#991b1b}
+@keyframes slideIn{from{opacity:0;transform:translateX(-16px)}to{opacity:1;transform:translateX(0)}}
+
+/* Mobile Bottom Nav & More Sheet */
+.bottom-nav{
+  display:none;position:fixed;inset-inline:0;bottom:0;z-index:30;
+  height:var(--bottom-nav-h);background:var(--surface);border-top:1px solid var(--line);
+  padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px));
+  grid-template-columns:repeat(5,1fr);gap:2px;box-shadow:0 -4px 16px rgba(0,0,0,.06);
+}
+.bnav-btn{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+  font-size:11px;font-weight:600;color:var(--mut);border-radius:10px;position:relative;
+}
+.bnav-btn.on{color:var(--pri)}
+.bnav-btn.add .bnav-add-circle{
+  width:42px;height:42px;border-radius:14px;margin-top:-18px;
+  background:var(--pri);color:#fff;display:grid;place-items:center;
+  box-shadow:0 6px 14px rgba(11,79,86,.35);border:3px solid var(--surface);
+}
+.bnav-dot{
+  position:absolute;top:2px;left:calc(50% - 18px);
+  min-width:17px;height:17px;padding:0 4px;border-radius:99px;
+  background:var(--gold);color:#fff;font-size:10px;font-weight:700;display:grid;place-items:center;
+}
+.sheet-bg{position:fixed;inset:0;z-index:90;background:rgba(0,0,0,.45);display:flex;align-items:flex-end}
+.sheet{
+  width:100%;background:var(--surface);border-radius:20px 20px 0 0;
+  padding:14px 16px calc(22px + env(safe-area-inset-bottom,0px));
+  box-shadow:var(--shadow-lg);
+}
+.sheet-handle{width:38px;height:4px;border-radius:99px;background:var(--line-strong);margin:0 auto 12px}
+.sheet-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.sheet-item{
+  display:flex;align-items:center;gap:10px;padding:13px;border-radius:12px;
+  background:var(--surface-2);border:1px solid var(--line);font-size:13.5px;font-weight:600;color:var(--ink);
+}
+
+/* Print Area */
+.print-only{display:none}
+@media print{
+  @page{margin:14mm}
+  body{background:#fff !important;color:#000 !important}
+  .sidebar,.topbar,.bottom-nav,.toasts,.no-print,.modal-bg,.lightbox-bg{display:none !important}
+  .main{max-width:none;padding:0 !important}
+  .card,.table-wrap,.kpi{box-shadow:none !important;border-color:#ccc !important;break-inside:avoid}
+  .kpi.featured{background:#e6f1f2 !important;color:#000 !important}
+  .kpi.featured .kpi-top,.kpi.featured .kpi-foot{color:#333 !important}
+  .print-only{display:block !important}
+  .tx-cards{display:none !important}
+  .table-wrap{display:block !important}
+  table{min-width:0;font-size:11.5px}
+  th,td{padding:7px 8px}
+}
+
+/* Responsive */
+@media(max-width:980px){
+  .detail-grid,.rep-grid{grid-template-columns:1fr}
+}
+@media(max-width:860px){
+  .sidebar{display:none}
+  .topbar{display:flex}
+  .bottom-nav{display:grid}
+  .main{padding:16px 14px calc(var(--bottom-nav-h) + 26px)}
+  .page-head h1{font-size:20px}
+  .kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .kpi{padding:13px}
+  .kpi-val{font-size:19px}
+  .grid.two,.grid.three,.info-list,.doc-grid{grid-template-columns:1fr}
+  .info-item.span2{grid-column:auto}
+  .table-wrap.auto-switch{display:none}
+  .tx-cards.auto-switch{display:flex}
+  .view-toggle{display:none}
+  .toasts{left:12px;right:12px;bottom:calc(var(--bottom-nav-h) + 12px);max-width:none}
+  .bar-lbl{width:112px}
+  .bar-val{min-width:74px;font-size:12px}
+}
 </style>
 </head>
 <body>
-<header><span id="title">منظومة المعاملات</span><button id="out" class="link" hidden>خروج</button></header>
-<main><div id="msg" role="status"></div><div id="view"></div></main>
-<nav id="nav" hidden></nav>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<div id="root"></div>
+
 <script>
-const sb = supabase.createClient('https://awqtirlnwavypmrqevbh.supabase.co','sb_publishable_5W1h--dQUOK965okEd-Zjg_DrWsZGLg');
-const $ = id => document.getElementById(id);
-const esc = s => String(s ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
-const num = v => Number(String(v ?? '').replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace('٫','.').replace(/[^\d.]/g,'')) || 0;
-const money = n => n.toLocaleString('en',{maximumFractionDigits:2});
-const today = () => new Date().toLocaleDateString('en-CA');
-const BANKS = ['','مصرف الجمهورية','مصرف شمال أفريقيا','مصرف المتوسط','المصرف الإسلامي الليبي','مصرف الاتحاد الوطني','المصرف التجاري الوطني','مصرف الوحدة','مصرف الصحاري','مصرف التجارة والتنمية','مصرف الأمان','مصرف النوران','مصرف السراي','مصرف الواحة','مصرف اليقين','مصرف الأندلس','مصرف الوفاء','مصرف التضامن','أخرى'];
-const TABS = [['home','الرئيسية'],['match','مطابقة'],['bought','مشتراة'],['new','+ جديدة'],['exec','تنفيذ'],['done','تم']];
-let uid = null, deals = [], tab = 'home', q = '';
+(async ()=> {
+'use strict';
 
-const fail = e => $('msg').textContent = 'حدث خطأ: ' + e.message;
-const calc = d => { const sale = num(d.usd) * num(d.rate); return {sale, profit: sale - num(d.deposit) - num(d.buy) - num(d.extra)}; };
+const KEY = 'muamalat-v1';
+const DEFAULT_BANKS = [
+  'مصرف الجمهورية','مصرف شمال أفريقيا','مصرف المتوسط','المصرف الإسلامي الليبي',
+  'مصرف الاتحاد الوطني','المصرف التجاري الوطني','مصرف الوحدة','مصرف الصحاري',
+  'المصرف المتحد','مصرف اليقين','مصرف التجارة والتنمية','مصرف الأمان',
+  'مصرف النوران','مصرف السراي','مصرف الواحة','مصرف الأندلس',
+  'مصرف الوفاء','مصرف التضامن'
+];
+const AVATAR_COLORS = ['#0b4f56','#1d4ed8','#9f1239','#b45309','#15803d','#4338ca','#0f766e','#9a3412','#334155'];
+const STAGES = {match:'مطابقة',run:'قيد التنفيذ',done:'تم التنفيذ'};
+const CHECK_ITEMS = [
+  'الاسم مطابق للجواز',
+  'الرقم الوطني مطابق (12 رقم)',
+  'رقم الجواز مطابق وصالح',
+  'الهاتف مربوط بالمنصة',
+  'الحساب في المصرف صحيح'
+];
 
-const field = (k,label,d,type='text',mode='') => `<label>${label}<input name="${k}" type="${type}" inputmode="${mode}" value="${esc(d[k])}"></label>`;
-const pick = (k,label,list,d) => `<label>${label}<select name="${k}">${list.map(x => `<option value="${x}" ${d[k]===x?'selected':''}>${x || 'غير محدد'}</option>`).join('')}</select></label>`;
+// Icons (Lucide-style clean inline SVGs)
+const ICONS = {
+  home:'<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/>',
+  plus:'<path d="M12 5v14M5 12h14"/>',
+  check:'<path d="M20 6 9 17l-5-5"/>',
+  shield:'<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/>',
+  clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  done:'<circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/>',
+  bank:'<path d="M3 10h18M5 10v8M9 10v8M15 10v8M19 10v8M2 20h20M12 3l10 5H2l10-5z"/>',
+  chart:'<path d="M3 3v18h18"/><path d="M7 16v-5M12 16V8M17 16v-3"/>',
+  set:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.86 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>',
+  search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
+  sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>',
+  moon:'<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>',
+  lock:'<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
+  download:'<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5M12 15V3"/>',
+  upload:'<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5M12 3v12"/>',
+  print:'<path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/>',
+  copy:'<rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>',
+  edit:'<path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z"/>',
+  trash:'<path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>',
+  back:'<path d="m9 18 6-6-6-6"/>',
+  undo:'<path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"/>',
+  dollar:'<path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>',
+  wallet:'<path d="M20 7H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2Z"/><path d="M16 14h.01M2 10h20"/>',
+  trend:'<path d="m22 7-8.5 8.5-5-5L2 17"/><path d="M16 7h6v6"/>',
+  layers:'<path d="m12 2 10 5-10 5L2 7l10-5z"/><path d="m2 17 10 5 10-5M2 12l10 5 10-5"/>',
+  more:'<circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/>',
+  table:'<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/>',
+  grid:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',
+  img:'<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/>',
+  x:'<path d="M18 6 6 18M6 6l12 12"/>',
+  logo:'<path d="M4 17l5-5 4 4 7-8"/><path d="M14 8h6v6"/>',
+  file:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/>',
+  phone:'<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z"/>'
+};
+const ic = (name, cls='') => `<svg class="ico ${cls}" viewBox="0 0 24 24" aria-hidden="true">${ICONS[name]||''}</svg>`;
 
-function authView(){
-  $('view').innerHTML = `<form id="f" class="card"><label>البريد<input id="em" type="email" required></label><label>كلمة المرور<input id="pw" type="password" minlength="6" required></label><button class="main">دخول</button><button type="button" id="up">حساب جديد</button></form>`;
-  const go = async signup => {
-    if (!$('f').reportValidity()) return;
-    const c = {email:$('em').value.trim(), password:$('pw').value};
-    const {error} = await (signup ? sb.auth.signUp(c) : sb.auth.signInWithPassword(c));
-    if (error) fail(error);
+// Database state (100% compatible with existing muamalat-v1)
+let db = { tx:[], banks:[...DEFAULT_BANKS], pin:'', auto:false, logos:{}, theme:'light' };
+let storageOk = true;
+let idb = null, readFailed = false, stored;
+try {
+  idb = await new Promise((ok, no) => {
+    const r = indexedDB.open('muamalat', 1);
+    r.onupgradeneeded = () => r.result.createObjectStore('s');
+    r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error);
+  });
+} catch (e) { idb = null; }
+if (idb) try {
+  stored = await new Promise((ok, no) => {
+    const r = idb.transaction('s').objectStore('s').get(KEY);
+    r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error);
+  });
+  navigator.storage?.persist?.();
+} catch (e) { readFailed = true; }
+try {
+  let raw = null;
+  try { raw = localStorage.getItem(KEY); } catch (e) {}
+  raw = raw || stored;
+  if (raw) {
+    const parsed = JSON.parse(raw);
+    db = Object.assign(db, parsed);
+    if (!Array.isArray(db.tx)) db.tx = [];
+    if (!Array.isArray(db.banks) || !db.banks.length) db.banks = [...DEFAULT_BANKS];
+    db.logos = db.logos || {};
+    db.pin = db.pin || '';
+  }
+} catch (e) { storageOk = false; }
+
+document.documentElement.setAttribute('data-theme', db.theme === 'dark' ? 'dark' : 'light');
+
+// UI state
+const ui = {
+  view:'home',
+  open:null,
+  editing:false,
+  q:'',
+  fm:'',
+  fb:'',
+  sort:'newest',
+  listMode:'auto',
+  bankQ:'',
+  bankEdit:null,
+  repFrom:'',
+  repTo:'',
+  repBank:'',
+  repMethod:'',
+  repPreset:'all',
+  pinInput:'',
+  pinErr:'',
+  pinShake:false,
+  locked:!!db.pin,
+  moreOpen:false,
+  modal:null,
+  lightbox:null,
+  draftImg1:null,
+  draftImg2:null,
+  draftImg1Clear:false,
+  draftImg2Clear:false,
+  draftLogo:null,
+  draftLogoClear:false,
+  pendingRestore:null
+};
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#'+c.charCodeAt(0)+';');
+const fmt = (n, d=2) => Number(n||0).toLocaleString('en-US', {maximumFractionDigits:d});
+const norm = s => String(s ?? '').toLowerCase()
+  .replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي')
+  .replace(/[\u064B-\u0652]/g,'').trim();
+const today = () => {
+  const d = new Date();
+  return new Date(d.getTime() - d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+};
+const daysAgo = n => {
+  const d = new Date();
+  d.setDate(d.getDate() - n);
+  return new Date(d.getTime() - d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+};
+const monthStart = (offset=0) => {
+  const d = new Date();
+  const m = new Date(d.getFullYear(), d.getMonth()+offset, 1);
+  return new Date(m.getTime() - m.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+};
+const monthEnd = (offset=0) => {
+  const d = new Date();
+  const m = new Date(d.getFullYear(), d.getMonth()+1+offset, 0);
+  return new Date(m.getTime() - m.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+};
+const num = v => { const n = Number(v); return Number.isFinite(n) ? n : 0; };
+const saleOf = t => num(t.dollars) * num(t.rate);
+const netOf = t => saleOf(t) - num(t.deposit) - num(t.buy) - num(t.fees);
+const avatarColor = name => {
+  let h = 0; const s = String(name||'');
+  for (let i=0;i<s.length;i++) h = (h*31 + s.charCodeAt(i)) >>> 0;
+  return AVATAR_COLORS[h % AVATAR_COLORS.length];
+};
+const initials = name => {
+  const parts = String(name||'؟').trim().split(/\s+/);
+  return (parts[0]?.[0] || '؟') + (parts[1]?.[0] || '');
+};
+const bankIcon = (b, lg=false) => {
+  if (db.logos && db.logos[b]) return `<img class="bank-ic ${lg?'lg':''}" alt="" src="${esc(db.logos[b])}">`;
+  const ch = String(b||'م').replace(/^(ال)?مصرف\s*(ال)?/,'').trim()[0] || 'م';
+  return `<span class="bank-ic ${lg?'lg':''}">${esc(ch)}</span>`;
+};
+const save = () => {
+  const full = () => { storageOk = false; toast('تعذر الحفظ على هذا المتصفح. لا تغلق الصفحة ونزّل نسخة احتياطية.', 'bad'); };
+  const json = JSON.stringify(db);
+  const fallback = () => {
+    try { localStorage.setItem(KEY, json); storageOk = true; return true; }
+    catch (e) { full(); return false; }
   };
-  $('f').onsubmit = e => { e.preventDefault(); go(false); };
-  $('up').onclick = () => go(true);
+  if (readFailed) { full(); return false; }
+  if (!idb) return fallback();
+  try {
+    const tx = idb.transaction('s', 'readwrite');
+    tx.objectStore('s').put(json, KEY);
+    tx.oncomplete = () => { storageOk = true; try { localStorage.removeItem(KEY); } catch (e) {} };
+    tx.onabort = fallback;
+    return true;
+  } catch (e) { return fallback(); }
+};
+const storageBytes = () => new Blob([JSON.stringify(db)]).size;
+const fmtBytes = b => b > 1048576 ? (b/1048576).toFixed(2)+' MB' : Math.round(b/1024)+' KB';
+const countStage = st => db.tx.filter(t => t.stage === st).length;
+
+function toast(msg, type='') {
+  const box = $('#toasts'); if (!box) return;
+  const el = document.createElement('div');
+  el.className = 'toast ' + type;
+  el.innerHTML = ic(type==='bad'?'x':type==='ok'?'done':'check', 'sm') + `<span>${esc(msg)}</span>`;
+  box.appendChild(el);
+  setTimeout(() => { el.style.opacity='0'; el.style.transition='opacity .2s'; setTimeout(()=>el.remove(), 220); }, 3200);
 }
 
-async function load(){
-  const {data, error} = await sb.from('deals').select('*').order('created_at',{ascending:false});
-  if (error) return fail(error);
-  deals = data; show(tab);
+const copyText = (val, label='البيان') => {
+  if (!val) return;
+  const ok = () => toast(`تم نسخ ${label}`, 'ok');
+  if (navigator.clipboard?.writeText) {
+    navigator.clipboard.writeText(String(val)).then(ok).catch(() => fallbackCopy(val, ok));
+  } else fallbackCopy(val, ok);
+};
+const fallbackCopy = (val, cb) => {
+  const ta = document.createElement('textarea');
+  ta.value = String(val); ta.style.position='fixed'; ta.style.opacity='0';
+  document.body.appendChild(ta); ta.select();
+  try { document.execCommand('copy'); cb(); } catch(e){}
+  ta.remove();
+};
+
+const compressImg = file => new Promise((resolve, reject) => {
+  const img = new Image();
+  const url = URL.createObjectURL(file);
+  img.onload = () => {
+    URL.revokeObjectURL(url);
+    const max = 900;
+    const scale = Math.min(1, max / Math.max(img.width, img.height));
+    const c = document.createElement('canvas');
+    c.width = Math.max(1, Math.round(img.width * scale));
+    c.height = Math.max(1, Math.round(img.height * scale));
+    c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+    resolve(c.toDataURL('image/jpeg', 0.62));
+  };
+  img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('invalid')); };
+  img.src = url;
+});
+
+const safeCsv = v => {
+  let s = String(v ?? '');
+  if (/^[=+\-@\t\r]/.test(s)) s = "'" + s;
+  return `"${s.replace(/"/g, '""')}"`;
+};
+const downloadFile = (content, filename, mime) => {
+  const blob = new Blob([content], {type:mime});
+  const a = document.createElement('a');
+  const url = URL.createObjectURL(blob);
+  a.href = url; a.download = filename;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+};
+const exportCSV = (rows, filename) => {
+  const header = ['الزبون','الحالة','تاريخ المطابقة/الشراء','تاريخ التنفيذ','المصرف','إجراء الطلب','طريقة السحب','رقم الجواز','الرقم الوطني','الهاتف المربوط','هاتف التواصل','سعر الشراء د.ل','قيمة الإيداع د.ل','مصاريف إضافية د.ل','المستلم $','سعر بيع الدولار د.ل','إجمالي البيع د.ل','صافي الربح د.ل','ملاحظات'];
+  const lines = [header.map(safeCsv).join(',')];
+  rows.forEach(t => {
+    const done = t.stage === 'done';
+    lines.push([
+      t.name, STAGES[t.stage]||t.stage, t.date||'', done?(t.done||''):'', t.bank||'', t.method||'',
+      done?(t.draw||''):'', t.passport||'', t.nid||'', t.phone||'', t.contact||'',
+      num(t.buy), done?num(t.deposit):'', num(t.fees), done?num(t.dollars):'',
+      done?num(t.rate):'', done?saleOf(t):'', done?netOf(t):'', t.note||''
+    ].map(safeCsv).join(','));
+  });
+  downloadFile('\uFEFF' + lines.join('\r\n'), filename, 'text/csv;charset=utf-8;');
+  toast('تم تصدير ملف Excel (CSV) بنجاح', 'ok');
+};
+
+const exportBackupJSON = () => {
+  const payload = { version:2, exportedAt:new Date().toISOString(), ...db };
+  downloadFile(JSON.stringify(payload, null, 2), `muamalat-backup-${today()}.json`, 'application/json;charset=utf-8;');
+  toast('تم تنزيل النسخة الاحتياطية بنجاح', 'ok');
+};
+
+const filterTx = (stageFilter) => {
+  const qn = norm(ui.q);
+  let list = db.tx.filter(t => {
+    if (stageFilter && stageFilter !== 'home' && (stageFilter === 'bought' ? !t.bought : t.stage !== stageFilter)) return false;
+    if (ui.fm && t.method !== ui.fm) return false;
+    if (ui.fb && t.bank !== ui.fb) return false;
+    if (qn) {
+      const hay = norm([t.name,t.passport,t.nid,t.phone,t.contact,t.bank,t.note].join(' '));
+      if (!hay.includes(qn)) return false;
+    }
+    return true;
+  });
+  list = [...list];
+  if (ui.sort === 'newest') list.sort((a,b) => (b.date||'').localeCompare(a.date||'') || (b.id||0)-(a.id||0));
+  else if (ui.sort === 'oldest') list.sort((a,b) => (a.date||'').localeCompare(b.date||'') || (a.id||0)-(b.id||0));
+  else if (ui.sort === 'profit') list.sort((a,b) => (b.stage==='done'?netOf(b):-1e12) - (a.stage==='done'?netOf(a):-1e12));
+  else if (ui.sort === 'buy') list.sort((a,b) => num(b.buy) - num(a.buy));
+  else if (ui.sort === 'name') list.sort((a,b) => String(a.name||'').localeCompare(String(b.name||''),'ar'));
+  return list;
+};
+
+const filterReport = () => db.tx.filter(t => {
+  if (t.stage !== 'done') return false;
+  if (ui.repFrom && (t.done||'') < ui.repFrom) return false;
+  if (ui.repTo && (t.done||'') > ui.repTo) return false;
+  if (ui.repBank && t.bank !== ui.repBank) return false;
+  if (ui.repMethod && t.method !== ui.repMethod) return false;
+  return true;
+});
+
+const arabicDate = () => {
+  try {
+    return new Intl.DateTimeFormat('ar-LY', {weekday:'long', year:'numeric', month:'long', day:'numeric'}).format(new Date());
+  } catch(e) { return today(); }
+};
+
+/* ---------- Views ---------- */
+function renderSidebar() {
+  const cMatch = countStage('match'), cRun = countStage('run'), cDone = countStage('done');
+  const active = (v) => !ui.open && ui.view === v ? 'on' : '';
+  return `<aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark">${ic('logo')}</div>
+      <div class="brand-txt"><strong>منظومة المعاملات</strong><span>متابعة الأغراض الشخصية</span></div>
+    </div>
+    <button class="nav-btn cta ${active('new')}" data-nav="new">${ic('plus')}<span>معاملة جديدة</span></button>
+    <div class="nav-grp">المتابعة</div>
+    <button class="nav-btn ${active('home')}" data-nav="home">${ic('home')}<span>الرئيسية</span><span class="nav-badge">${db.tx.length}</span></button>
+    <button class="nav-btn ${active('bought')}" data-nav="bought">${ic('layers')}<span>مشتراة</span></button>
+    <button class="nav-btn ${active('match')}" data-nav="match">${ic('shield')}<span>مطابقة</span><span class="nav-badge">${cMatch}</span></button>
+    <button class="nav-btn ${active('run')}" data-nav="run">${ic('clock')}<span>قيد التنفيذ</span><span class="nav-badge">${cRun}</span></button>
+    <button class="nav-btn ${active('done')}" data-nav="done">${ic('done')}<span>تم التنفيذ</span><span class="nav-badge">${cDone}</span></button>
+    <div class="nav-grp">الإدارة والتقارير</div>
+    <button class="nav-btn ${active('banks')}" data-nav="banks">${ic('bank')}<span>المصارف</span><span class="nav-badge">${db.banks.length}</span></button>
+    <button class="nav-btn ${active('rep')}" data-nav="rep">${ic('chart')}<span>التقارير المالية</span></button>
+    <button class="nav-btn ${active('set')}" data-nav="set">${ic('set')}<span>الإعدادات</span></button>
+    <div class="sidebar-foot">
+      <button class="foot-btn" data-act="theme" title="تغيير المظهر">${ic(db.theme==='dark'?'sun':'moon','sm')}<span>${db.theme==='dark'?'فاتح':'داكن'}</span></button>
+      ${db.pin?`<button class="foot-btn" data-act="lock" title="قفل المنظومة">${ic('lock','sm')}<span>قفل</span></button>`:''}
+    </div>
+  </aside>`;
 }
 
-function show(t){
-  tab = t; $('msg').textContent = ''; scrollTo(0,0);
-  $('nav').innerHTML = TABS.map(([k,n]) => `<button data-tab="${k}" class="${k===t?'on':''}">${n}</button>`).join('');
-  if (t === 'new') return form();
-  if (t === 'home') {
-    const done = deals.filter(x => x.stage === 'done');
-    const sum = k => money(done.reduce((a,x) => a + calc(x.data)[k], 0));
-    $('view').innerHTML = '<div class="grid">' + [['إجمالي المعاملات',deals.length],['قيد التنفيذ',deals.filter(x => x.stage==='exec').length],['تم تنفيذها',done.length],['إجمالي المبيعات (د.ل)',sum('sale')]].map(([a,b]) => `<div class="card">${a}<b>${b}</b></div>`).join('') + `</div><div class="card profit" style="margin-top:10px">صافي الأرباح<h2>${sum('profit')} د.ل</h2></div>`;
+function renderTopbar() {
+  return `<header class="topbar">
+    <div class="topbar-brand"><div class="brand-mark">${ic('logo','sm')}</div><span>منظومة المعاملات</span></div>
+    <div class="topbar-actions">
+      <button class="btn icon ghost" data-act="theme" aria-label="تغيير المظهر">${ic(db.theme==='dark'?'sun':'moon','sm')}</button>
+      ${db.pin?`<button class="btn icon ghost" data-act="lock" aria-label="قفل المنظومة">${ic('lock','sm')}</button>`:''}
+    </div>
+  </header>`;
+}
+
+function renderBottomNav() {
+  const cMatch = countStage('match'), cRun = countStage('run');
+  const on = v => !ui.open && ui.view === v ? 'on' : '';
+  return `<nav class="bottom-nav" aria-label="التنقل الرئيسي">
+    <button class="bnav-btn ${on('home')}" data-nav="home">${ic('home')}<span>الرئيسية</span></button>
+    <button class="bnav-btn ${on('match')}" data-nav="match">${cMatch?`<span class="bnav-dot">${cMatch}</span>`:''}${ic('shield')}<span>مطابقة</span></button>
+    <button class="bnav-btn add" data-nav="new"><span class="bnav-add-circle">${ic('plus')}</span><span>جديدة</span></button>
+    <button class="bnav-btn ${on('run')}" data-nav="run">${cRun?`<span class="bnav-dot">${cRun}</span>`:''}${ic('clock')}<span>تنفيذ</span></button>
+    <button class="bnav-btn ${['done','banks','rep','set'].includes(ui.view)?'on':''}" data-act="more">${ic('more')}<span>المزيد</span></button>
+  </nav>`;
+}
+
+function renderMoreSheet() {
+  if (!ui.moreOpen) return '';
+  return `<div class="sheet-bg" data-backdrop="closeMore">
+    <div class="sheet">
+      <div class="sheet-handle"></div>
+      <div class="sheet-grid">
+        <button class="sheet-item" data-nav="bought">${ic('layers')}<span>مشتراة (${db.tx.filter(t=>t.bought).length})</span></button>
+        <button class="sheet-item" data-nav="done">${ic('done')}<span>تم التنفيذ (${countStage('done')})</span></button>
+        <button class="sheet-item" data-nav="banks">${ic('bank')}<span>المصارف (${db.banks.length})</span></button>
+        <button class="sheet-item" data-nav="rep">${ic('chart')}<span>التقارير المالية</span></button>
+        <button class="sheet-item" data-nav="set">${ic('set')}<span>الإعدادات والنسخ</span></button>
+      </div>
+    </div>
+  </div>`;
+}
+
+function renderRowsMarkup(list) {
+  if (!list.length) {
+    const emptyDB = db.tx.length === 0;
+    return `<div class="empty">
+      <div class="empty-ico">${ic(emptyDB?'layers':'search','lg')}</div>
+      <h3>${emptyDB?'لا توجد معاملات مسجلة بعد':'لا توجد نتائج مطابقة'}</h3>
+      <p>${emptyDB?'ابدأ بإضافة أول معاملة شخصية لتتابعها من المطابقة حتى التنفيذ وحساب الربح.':'جرّب تغيير كلمات البحث أو إزالة الفلاتر المختارة.'}</p>
+      <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
+        <button class="btn pri" data-nav="new">${ic('plus','sm')}إضافة معاملة جديدة</button>
+        ${!emptyDB?`<button class="btn" data-act="clearFilters">مسح الفلاتر</button>`:`<button class="btn" data-act="loadDemo">تجربة بيانات نموذجية</button>`}
+      </div>
+    </div>`;
+  }
+  const tableRows = list.map(t => {
+    const d = t.stage === 'done';
+    const n = d ? netOf(t) : 0;
+    return `<tr data-open="${t.id}">
+      <td><div class="cust-cell"><span class="avatar" style="background:${avatarColor(t.name)}">${esc(initials(t.name))}</span><div><span class="cust-name">${esc(t.name||'بدون اسم')}</span><span class="cust-meta">${esc(t.phone||t.nid||'')}</span></div></div></td>
+      <td><div class="bank-inline">${bankIcon(t.bank)}<span>${esc(t.bank)}</span></div></td>
+      <td><span class="method-tag">${esc(t.method)}</span></td>
+      <td class="num">${esc(t.date||'—')}<div class="cust-meta">${d?esc(t.done||''):'لم تنفذ بعد'}</div></td>
+      <td class="num">${fmt(t.buy)}</td>
+      <td class="num">${d?`$${fmt(t.dollars)}`:'<span class="mut">—</span>'}</td>
+      <td class="num">${d?fmt(saleOf(t)):'<span class="mut">—</span>'}</td>
+      <td class="num ${d?(n>=0?'pos':'neg'):''}">${d?fmt(n):'<span class="mut">—</span>'}</td>
+      <td><span class="badge ${t.stage}">${STAGES[t.stage]||t.stage}</span></td>
+    </tr>`;
+  }).join('');
+
+  const cards = list.map(t => {
+    const d = t.stage === 'done';
+    const n = d ? netOf(t) : 0;
+    return `<div class="tx-card" data-open="${t.id}">
+      <div class="tx-card-top">
+        <div class="cust-cell"><span class="avatar" style="background:${avatarColor(t.name)}">${esc(initials(t.name))}</span><div><span class="cust-name">${esc(t.name||'بدون اسم')}</span><span class="cust-meta">${esc(t.date||'')}</span></div></div>
+        <span class="badge ${t.stage}">${STAGES[t.stage]||t.stage}</span>
+      </div>
+      <div class="tx-card-mid">
+        <div class="bank-inline">${bankIcon(t.bank)}<span>${esc(t.bank)}</span></div>
+        <span class="method-tag">${esc(t.method)}</span>
+      </div>
+      <div class="tx-card-bot">
+        <div><div class="lbl">الشراء</div><div class="val">${fmt(t.buy)}</div></div>
+        <div><div class="lbl">المستلم</div><div class="val">${d?'$'+fmt(t.dollars):'—'}</div></div>
+        <div><div class="lbl">الصافي</div><div class="val ${d?(n>=0?'pos':'neg'):''}">${d?fmt(n):'—'}</div></div>
+      </div>
+    </div>`;
+  }).join('');
+
+  const isAuto = ui.listMode === 'auto';
+  const showTable = ui.listMode === 'table' || isAuto;
+  const showCards = ui.listMode === 'cards' || isAuto;
+
+  return `${showTable?`<div class="table-wrap ${isAuto?'auto-switch':''}"><div class="table-scroll"><table>
+    <thead><tr><th>الزبون</th><th>المصرف</th><th>الإجراء</th><th>الحجز / التنفيذ</th><th>الشراء (د.ل)</th><th>المستلم ($)</th><th>البيع (د.ل)</th><th>الصافي (د.ل)</th><th>الحالة</th></tr></thead>
+    <tbody>${tableRows}</tbody>
+  </table></div></div>`:''}
+  ${showCards?`<div class="tx-cards ${isAuto?'auto-switch':''}">${cards}</div>`:''}`;
+}
+
+function renderListView() {
+  const v = ui.view;
+  const titleMap = {home:'لوحة المعاملات', match:'مرحلة المطابقة', run:'قيد التنفيذ', done:'المعاملات المنفذة', bought:'المعاملات المشتراة'};
+  const subMap = {
+    home: arabicDate(),
+    match:'تحقق من مطابقة البيانات والمستندات قبل تحويلها للتنفيذ',
+    run:'سجّل الإيداع وقيمة الدولار المستلم وسعر البيع لإتمام التنفيذ',
+    done:'أرشيف المعاملات المكتملة وحسابات الأرباح النهائية',
+    bought:'معاملات اشتريتها جاهزة بدون مطابقة'
+  };
+  const doneTx = db.tx.filter(t => t.stage === 'done');
+  const totSale = doneTx.reduce((a,t) => a+saleOf(t), 0);
+  const totNet = doneTx.reduce((a,t) => a+netOf(t), 0);
+  const totUsd = doneTx.reduce((a,t) => a+num(t.dollars), 0);
+  const list = filterTx(v);
+
+  const kpis = v === 'home' ? `<section class="kpis">
+    <div class="kpi"><div class="kpi-top"><span>إجمالي المعاملات</span><span class="kpi-ico">${ic('layers','sm')}</span></div><div class="kpi-val">${fmt(db.tx.length,0)}</div><div class="kpi-foot">${countStage('match')} للمطابقة · ${countStage('run')} تنفيذ</div></div>
+    <div class="kpi"><div class="kpi-top"><span>قيد التنفيذ</span><span class="kpi-ico warn">${ic('clock','sm')}</span></div><div class="kpi-val">${fmt(countStage('run'),0)}</div><div class="kpi-foot">بانتظار الإيداع والسحب</div></div>
+    <div class="kpi"><div class="kpi-top"><span>تم تنفيذها</span><span class="kpi-ico ok">${ic('done','sm')}</span></div><div class="kpi-val">${fmt(doneTx.length,0)}</div><div class="kpi-foot">مجموع $${fmt(totUsd)} مستلم</div></div>
+    <div class="kpi"><div class="kpi-top"><span>إجمالي المبيعات</span><span class="kpi-ico blue">${ic('wallet','sm')}</span></div><div class="kpi-val">${fmt(totSale)}</div><div class="kpi-foot">دينار ليبي</div></div>
+    <div class="kpi featured"><div class="kpi-top"><span>صافي الأرباح</span><span class="kpi-ico">${ic('trend','sm')}</span></div><div class="kpi-val">${fmt(totNet)}</div><div class="kpi-foot">${totSale>0?`هامش ${(totNet/totSale*100).toFixed(1)}% · د.ل`:'دينار ليبي'}</div></div>
+  </section>` : '';
+
+  const stageTabs = v === 'home' ? `<div class="stage-tabs no-print">
+    <button class="stage-tab on" data-nav="home">الكل <span class="cnt">${db.tx.length}</span></button>
+    <button class="stage-tab" data-nav="bought">مشتراة <span class="cnt">${db.tx.filter(t=>t.bought).length}</span></button>
+    <button class="stage-tab" data-nav="match">مطابقة <span class="cnt">${countStage('match')}</span></button>
+    <button class="stage-tab" data-nav="run">قيد التنفيذ <span class="cnt">${countStage('run')}</span></button>
+    <button class="stage-tab" data-nav="done">تم التنفيذ <span class="cnt">${countStage('done')}</span></button>
+  </div>` : '';
+
+  return `<div class="page-head">
+    <div><h1>${titleMap[v]}</h1><p class="page-sub">${subMap[v]}</p></div>
+    <div class="head-actions no-print">
+      ${list.length?`<button class="btn" data-act="exportList">${ic('download','sm')}<span>تصدير Excel</span></button>`:''}
+      <button class="btn pri" data-nav="new">${ic('plus','sm')}<span>معاملة جديدة</span></button>
+    </div>
+  </div>
+  ${kpis}
+  ${stageTabs}
+  <div class="toolbar no-print">
+    <div class="toolbar-row">
+      <div class="search-box">${ic('search','sm')}<input id="q" type="search" placeholder="بحث بالاسم، الجواز، الرقم الوطني، الهاتف أو المصرف..." value="${esc(ui.q)}"></div>
+      <select id="fb" aria-label="تصفية حسب المصرف">
+        <option value="">كل المصارف (${db.banks.length})</option>
+        ${db.banks.map(b => `<option value="${esc(b)}" ${b===ui.fb?'selected':''}>${esc(b)}</option>`).join('')}
+      </select>
+      <select id="sort" aria-label="الترتيب">
+        <option value="newest" ${ui.sort==='newest'?'selected':''}>الأحدث أولاً</option>
+        <option value="oldest" ${ui.sort==='oldest'?'selected':''}>الأقدم أولاً</option>
+        <option value="profit" ${ui.sort==='profit'?'selected':''}>الأعلى ربحاً</option>
+        <option value="buy" ${ui.sort==='buy'?'selected':''}>الأعلى شراءً</option>
+        <option value="name" ${ui.sort==='name'?'selected':''}>حسب الاسم</option>
+      </select>
+      <div class="view-toggle" title="طريقة العرض">
+        <button class="${ui.listMode!=='cards'?'on':''}" data-act="modeTable" aria-label="عرض جدول">${ic('table','sm')}</button>
+        <button class="${ui.listMode==='cards'?'on':''}" data-act="modeCards" aria-label="عرض بطاقات">${ic('grid','sm')}</button>
+      </div>
+    </div>
+    <div class="toolbar-row" style="justify-content:space-between">
+      <div class="chips">
+        ${['','كاش','بطاقة','حساب عملة'].map(m => `<button class="chip ${m===ui.fm?'on':''}" data-method="${esc(m)}">${m||'الكل'}</button>`).join('')}
+      </div>
+      <span class="mut" id="rowCount" style="font-size:12.5px">النتائج: ${list.length}</span>
+    </div>
+  </div>
+  <div id="listContainer">${renderRowsMarkup(list)}</div>`;
+}
+
+function renderTxForm(t=null) {
+  const isEdit = !!t;
+  const img1 = ui.draftImg1Clear ? '' : (ui.draftImg1 || t?.img1 || '');
+  const img2 = ui.draftImg2Clear ? '' : (ui.draftImg2 || t?.img2 || '');
+  const val = (k, def='') => esc(t ? (t[k] ?? def) : def);
+  const method = t?.method || 'كاش';
+
+  return `<div class="page-head">
+    <div><h1>${isEdit?'تعديل بيانات المعاملة':'معاملة جديدة'}</h1><p class="page-sub">${isEdit?`تعديل بيانات الزبون: ${esc(t.name)}`:'أدخل بيانات الزبون والمصرف ليتم حفظها وتحويلها لمرحلة المطابقة'}</p></div>
+    <div class="head-actions"><button class="btn" data-act="${isEdit?'cancelEdit':'goHome'}">${ic('back','sm')}<span>${isEdit?'إلغاء':'رجوع'}</span></button></div>
+  </div>
+  <form id="txForm" class="card" novalidate>
+    ${!isEdit?`<div class="field"><label for="f-kind">نوع المعاملة</label><select id="f-kind" name="kind" onchange="document.querySelector('label[for=f-date]').textContent=this.value?'تاريخ الشراء':'تاريخ المطابقة'"><option value="">مطابقة (مش جاهزة)</option><option value="1" ${ui.view==='bought'?'selected':''}>مشتراة جاهزة</option></select></div>`:''}
+    <div class="form-sec">
+      <div class="form-sec-h"><span class="form-sec-num">1</span>بيانات الزبون والتواصل</div>
+      <div class="grid two">
+        <div class="field"><label for="f-name">اسم الزبون الكامل</label><input id="f-name" name="name" value="${val('name')}" placeholder="الاسم كما في الجواز"></div>
+        <div class="field"><label for="f-date">${t?.bought?'تاريخ الشراء':'تاريخ المطابقة'}</label><input id="f-date" name="date" type="date" value="${val('date', today())}"></div>
+        <div class="field"><label for="f-pass">رقم الجواز</label><input id="f-pass" name="passport" value="${val('passport')}" placeholder="مثال: 0123456"></div>
+        <div class="field"><label for="f-nid">الرقم الوطني (12 رقم)</label><input id="f-nid" name="nid" value="${val('nid')}" inputmode="numeric" maxlength="12" placeholder="119900000000"><div class="hint"><span>أرقام فقط</span><span id="nidCount">${(t?.nid||'').length}/12</span></div></div>
+        <div class="field"><label for="f-phone">الهاتف المربوط بالمنصة</label><input id="f-phone" name="phone" type="tel" value="${val('phone')}" placeholder="09XXXXXXXX"></div>
+        <div class="field"><label for="f-contact">هاتف التواصل (اختياري)</label><input id="f-contact" name="contact" type="tel" value="${val('contact')}" placeholder="رقم بديل أو واتساب"></div>
+      </div>
+    </div>
+
+    <div class="form-sec">
+      <div class="form-sec-h"><span class="form-sec-num">2</span>تفاصيل المصرف والمعاملة</div>
+      <div class="grid three">
+        <div class="field"><label for="f-bank">المصرف</label><select id="f-bank" name="bank">${db.banks.map(b => `<option value="${esc(b)}" ${b===t?.bank?'selected':''}>${esc(b)}</option>`).join('')}</select></div>
+        <div class="field"><label>إجراء الطلب</label>
+          <div class="seg">
+            ${['كاش','بطاقة','حساب عملة'].map(m => `<label><input type="radio" name="method" value="${m}" ${m===method?'checked':''}>${m}</label>`).join('')}
+          </div>
+        </div>
+        <div class="field"><label for="f-buy">سعر شراء المعاملة (د.ل)</label><input id="f-buy" name="buy" type="number" step="any" min="0" value="${val('buy')}" placeholder="0.00"></div>
+      </div>
+    </div>
+
+    <div class="form-sec">
+      <div class="form-sec-h"><span class="form-sec-num">3</span>المستندات والملاحظات</div>
+      <div class="grid two">
+        <div class="field">
+          <label>صورة الجواز</label>
+          <div class="upload-box">
+            <input type="file" name="img1" id="upImg1" accept="image/*">
+            ${img1 ? `<img class="preview" src="${esc(img1)}" alt="معاينة الجواز"><button type="button" class="upload-clear" data-act="clearImg1">إزالة الصورة</button>`
+                   : `${ic('img','lg')}<span style="font-size:13px;font-weight:600">اضغط لاختيار صورة الجواز</span><span class="mut" style="font-size:11.5px">تُضغط تلقائياً لتوفير المساحة</span>`}
+          </div>
+        </div>
+        <div class="field">
+          <label>صورة الرقم الوطني</label>
+          <div class="upload-box">
+            <input type="file" name="img2" id="upImg2" accept="image/*">
+            ${img2 ? `<img class="preview" src="${esc(img2)}" alt="معاينة الرقم الوطني"><button type="button" class="upload-clear" data-act="clearImg2">إزالة الصورة</button>`
+                   : `${ic('img','lg')}<span style="font-size:13px;font-weight:600">اضغط لاختيار صورة الرقم الوطني</span><span class="mut" style="font-size:11.5px">تُضغط تلقائياً لتوفير المساحة</span>`}
+          </div>
+        </div>
+      </div>
+      <div class="field" style="margin-top:12px"><label for="f-note">ملاحظات إضافية</label><textarea id="f-note" name="note" placeholder="أي ملاحظة خاصة بالزبون أو الموعد أو المستندات...">${val('note')}</textarea></div>
+    </div>
+
+    <div style="display:flex;gap:10px;justify-content:flex-start;flex-wrap:wrap;margin-top:18px;padding-top:16px;border-top:1px solid var(--line)">
+      <button type="submit" class="btn pri">${ic('check','sm')}<span>${isEdit?'حفظ التعديلات':'حفظ وإرسال للمطابقة'}</span></button>
+      <button type="button" class="btn" data-act="${isEdit?'cancelEdit':'goHome'}">إلغاء</button>
+    </div>
+  </form>`;
+}
+
+function renderStepper(t) {
+  const order = ['match','run','done'];
+  const idx = order.indexOf(t.stage);
+  const steps = [
+    {k:'new', l:'معاملة جديدة', sub:t.date||''},
+    {k:'match', l:'المطابقة', sub:t.matchedAt?t.matchedAt.slice(0,10):(idx>0?'مكتملة':'الحالية')},
+    {k:'run', l:'قيد التنفيذ', sub:idx>1?'مكتملة':(idx===1?'الحالية':'قادمة')},
+    {k:'done', l:'تم التنفيذ', sub:t.stage==='done'?(t.done||'مكتملة'):'قادمة'}
+  ];
+  return `<div class="stepper">${steps.map((s,i) => {
+    const cls = i < idx+1 ? 'completed' : (i === idx+1 ? 'active' : '');
+    return `<div class="step ${cls}"><span class="step-dot">${i<idx+1?ic('check','sm'):i+1}</span><div class="step-lbl"><strong>${s.l}</strong><span>${esc(s.sub)}</span></div></div>`;
+  }).join('')}</div>`;
+}
+
+function calcMarkup(buy, dollars, rate, deposit, fees) {
+  const sale = dollars * rate;
+  const net = sale - deposit - buy - fees;
+  const margin = sale > 0 ? (net / sale * 100) : 0;
+  const breakEven = dollars > 0 ? ((buy + deposit + fees) / dollars) : 0;
+  return `<div class="calc-hero">
+    <div><div class="lbl">إجمالي قيمة البيع</div><div class="big">${fmt(sale)} <span style="font-size:15px;font-weight:500">د.ل</span></div></div>
+    <div class="eq">$${fmt(dollars)} × ${fmt(rate)}</div>
+  </div>
+  <div class="calc-rows">
+    <div class="calc-row"><span>إجمالي البيع</span><span>${fmt(sale)} د.ل</span></div>
+    <div class="calc-row"><span class="mut">ناقص الإيداع</span><span>− ${fmt(deposit)} د.ل</span></div>
+    <div class="calc-row"><span class="mut">ناقص سعر الشراء</span><span>− ${fmt(buy)} د.ل</span></div>
+    ${fees>0?`<div class="calc-row"><span class="mut">ناقص مصاريف إضافية</span><span>− ${fmt(fees)} د.ل</span></div>`:''}
+    <div class="calc-row net"><span>صافي الربح</span><span class="${net>=0?'pos':'neg'}">${fmt(net)} د.ل</span></div>
+    <div class="calc-meta">
+      <span class="calc-pill">هامش الربح: ${sale>0?margin.toFixed(1)+'%':'—'}</span>
+      <span class="calc-pill">سعر التعادل للدولار: ${dollars>0?fmt(breakEven,3)+' د.ل':'—'}</span>
+    </div>
+  </div>`;
+}
+
+function renderDetail(t) {
+  if (ui.editing) return renderTxForm(t);
+  const waNum = String(t.contact || t.phone || '').replace(/\D/g,'');
+  const waLink = waNum ? (waNum.startsWith('0') ? '218'+waNum.slice(1) : waNum) : '';
+  const docs = [{src:t.img1,lbl:'صورة الجواز'},{src:t.img2,lbl:'صورة الرقم الوطني'}].filter(d=>d.src);
+
+  const stageCard = t.stage === 'match' ? `<div class="card">
+    <div class="card-title"><span>قائمة التحقق والمطابقة</span><span class="sub" id="chkCount">0 / ${CHECK_ITEMS.length}</span></div>
+    <div class="progress"><div id="chkBar" style="width:0%"></div></div>
+    <form id="matchForm">
+      <div class="check-list">
+        ${CHECK_ITEMS.map((c,i) => `<label class="check-item"><input type="checkbox" name="c${i}"><span>${c}</span></label>`).join('')}
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button type="submit" class="btn pri">${ic('shield','sm')}<span>تأكيد المطابقة والانتقال للتنفيذ</span></button>
+        <button type="button" class="btn" data-act="checkAll">تحديد الكل</button>
+      </div>
+    </form>
+  </div>` : `<div class="card">
+    <div class="card-title"><span>${t.stage==='done'?'تفاصيل التنفيذ والربح':'إتمام تنفيذ المعاملة'}</span><span class="badge ${t.stage}">${STAGES[t.stage]}</span></div>
+    <form id="execForm">
+      <div class="grid two">
+        <div class="field"><label for="e-done">تاريخ التنفيذ</label><input id="e-done" name="done" type="date" value="${esc(t.done||today())}"></div>
+        <div class="field"><label>طريقة السحب</label><div class="seg">${['كاش','بطاقة'].map(m=>`<label><input type="radio" name="draw" value="${m}" ${(t.draw||'كاش')===m?'checked':''}>${m}</label>`).join('')}</div></div>
+        <div class="field"><label for="e-deposit">قيمة الإيداع (د.ل)</label><input id="e-deposit" name="deposit" type="number" step="any" min="0" value="${esc(t.deposit??'')}" placeholder="0.00"></div>
+        <div class="field"><label for="e-fees">مصاريف إضافية (د.ل)</label><input id="e-fees" name="fees" type="number" step="any" min="0" value="${esc(t.fees??0)}" placeholder="0.00"></div>
+        <div class="field"><label for="e-dollars">المستلم بعد السحب ($)</label><input id="e-dollars" name="dollars" type="number" step="any" min="0" value="${esc(t.dollars??'')}" placeholder="مثال: 4000"></div>
+        <div class="field"><label for="e-rate">سعر بيع الدولار (د.ل)</label><input id="e-rate" name="rate" type="number" step="any" min="0" value="${esc(t.rate??'')}" placeholder="مثال: 6.50"></div>
+      </div>
+      <div id="calcBox" class="calc-panel">${calcMarkup(num(t.buy), num(t.dollars), num(t.rate), num(t.deposit), num(t.fees))}</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:16px">
+        <button type="submit" class="btn ok">${ic('done','sm')}<span>${t.stage==='done'?'حفظ التعديل':'تأكيد التنفيذ'}</span></button>
+      </div>
+    </form>
+  </div>`;
+
+  return `<div class="print-only" style="margin-bottom:16px;border-bottom:2px solid #0b4f56;padding-bottom:10px">
+    <h2 style="margin:0;color:#0b4f56">منظومة المعاملات — ملخص معاملة</h2>
+    <div style="font-size:12px;color:#555">تاريخ الطباعة: ${today()}</div>
+  </div>
+  <div class="page-head">
+    <div style="display:flex;align-items:center;gap:12px">
+      <span class="avatar" style="width:46px;height:46px;font-size:16px;border-radius:13px;background:${avatarColor(t.name)}">${esc(initials(t.name))}</span>
+      <div><h1 style="margin:0">${esc(t.name||'بدون اسم')}</h1><div style="display:flex;align-items:center;gap:8px;margin-top:4px;flex-wrap:wrap"><span class="badge ${t.stage}">${STAGES[t.stage]}</span><span class="method-tag">${esc(t.method)}</span><span class="mut" style="font-size:12.5px">حجز: ${esc(t.date||'—')}</span></div></div>
+    </div>
+    <div class="head-actions no-print">
+      <button class="btn" data-act="closeTx">${ic('back','sm')}<span>رجوع</span></button>
+      <button class="btn" data-act="print">${ic('print','sm')}<span>طباعة</span></button>
+      <button class="btn" data-act="editTx">${ic('edit','sm')}<span>تعديل</span></button>
+    </div>
+  </div>
+  ${renderStepper(t)}
+  <div class="detail-grid">
+    <div class="card">
+      <div class="card-title"><span>بيانات المعاملة والمستندات</span><div class="bank-inline">${bankIcon(t.bank)}<span style="font-size:13px">${esc(t.bank)}</span></div></div>
+      <div class="info-list">
+        <div class="info-item"><span class="k">رقم الجواز</span><span class="v num">${esc(t.passport||'—')}${t.passport?`<button class="copy-btn no-print" data-copy="${esc(t.passport)}" data-label="رقم الجواز">${ic('copy','sm')}</button>`:''}</span></div>
+        <div class="info-item"><span class="k">الرقم الوطني</span><span class="v num">${esc(t.nid||'—')}${t.nid?`<button class="copy-btn no-print" data-copy="${esc(t.nid)}" data-label="الرقم الوطني">${ic('copy','sm')}</button>`:''}</span></div>
+        <div class="info-item"><span class="k">الهاتف المربوط بالمنصة</span><span class="v num">${esc(t.phone||'—')}${t.phone?`<button class="copy-btn no-print" data-copy="${esc(t.phone)}" data-label="الهاتف">${ic('copy','sm')}</button>`:''}</span></div>
+        <div class="info-item"><span class="k">هاتف التواصل</span><span class="v num">${esc(t.contact||'—')}${t.contact?`<button class="copy-btn no-print" data-copy="${esc(t.contact)}" data-label="هاتف التواصل">${ic('copy','sm')}</button>`:''}</span></div>
+        <div class="info-item"><span class="k">سعر شراء المعاملة</span><span class="v num">${fmt(t.buy)} د.ل</span></div>
+        <div class="info-item"><span class="k">إجراء الطلب</span><span class="v">${esc(t.method)}</span></div>
+        ${t.note?`<div class="info-item span2"><span class="k">ملاحظات</span><span class="v" style="font-weight:400">${esc(t.note)}</span></div>`:''}
+      </div>
+      ${waLink?`<div class="no-print" style="margin-top:12px"><a class="btn sm" href="https://wa.me/${esc(waLink)}" target="_blank" rel="noopener">${ic('phone','sm')}<span>مراسلة عبر واتساب</span></a></div>`:''}
+      ${docs.length?`<div class="doc-grid">${docs.map(d=>`<div class="doc-card" data-lightbox="${esc(d.src)}" data-cap="${esc(d.lbl)}"><img src="${esc(d.src)}" alt="${esc(d.lbl)}"><div class="doc-cap"><span>${esc(d.lbl)}</span>${ic('search','sm')}</div></div>`).join('')}</div>`:''}
+    </div>
+    ${stageCard}
+  </div>
+  <div class="card no-print" style="margin-top:14px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:13px 16px">
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      ${t.stage!=='match' && !(t.bought && t.stage==='run')?`<button class="btn" data-act="undoStage">${ic('undo','sm')}<span>إرجاع للمرحلة السابقة</span></button>`:''}
+    </div>
+    <button class="btn danger" data-act="askDelete">${ic('trash','sm')}<span>حذف المعاملة</span></button>
+  </div>`;
+}
+
+function renderBanks() {
+  const bq = norm(ui.bankQ);
+  const banks = db.banks.map((b,i) => ({b,i})).filter(x => !bq || norm(x.b).includes(bq));
+  const editing = ui.bankEdit !== null;
+  const curName = editing ? db.banks[ui.bankEdit] : '';
+  const curLogo = ui.draftLogoClear ? '' : (ui.draftLogo || (editing ? db.logos[curName] : '') || '');
+
+  return `<div class="page-head">
+    <div><h1>المصارف الليبية</h1><p class="page-sub">إدارة قائمة المصارف وشعاراتها (${db.banks.length} مصرف)</p></div>
+  </div>
+  <div class="detail-grid" style="grid-template-columns:1.5fr 1fr">
+    <div>
+      <div class="toolbar" style="padding:10px"><div class="search-box" style="min-width:0">${ic('search','sm')}<input id="bankQ" type="search" placeholder="ابحث عن مصرف..." value="${esc(ui.bankQ)}"></div></div>
+      <div class="bank-grid">
+        ${banks.map(({b,i}) => {
+          const txs = db.tx.filter(t => t.bank === b);
+          const profit = txs.filter(t => t.stage === 'done').reduce((a,t) => a+netOf(t), 0);
+          return `<button class="bank-card ${ui.bankEdit===i?'sel':''}" data-bank="${i}">
+            ${bankIcon(b,true)}
+            <div class="bank-card-info"><div class="bank-card-name">${esc(b)}</div><div class="bank-card-sub">${txs.length} معاملة${profit?` · <span class="${profit>=0?'pos':'neg'}">${fmt(profit)}</span>`:''}</div></div>
+          </button>`;
+        }).join('') || `<p class="mut">لا توجد مصارف مطابقة للبحث.</p>`}
+      </div>
+    </div>
+    <form id="bankForm" class="card" style="position:sticky;top:20px">
+      <div class="card-title"><span>${editing?'تعديل مصرف':'إضافة مصرف جديد'}</span>${editing?`<button type="button" class="btn sm ghost" data-act="cancelBank">جديد</button>`:''}</div>
+      <div class="field" style="margin-bottom:12px"><label for="b-name">اسم المصرف *</label><input id="b-name" name="bname" value="${esc(curName)}" placeholder="مثال: مصرف ..." required></div>
+      <div class="field" style="margin-bottom:14px">
+        <label>شعار المصرف (اختياري)</label>
+        <div class="upload-box" style="min-height:110px">
+          <input type="file" name="logo" id="upLogo" accept="image/*">
+          ${curLogo ? `<img src="${esc(curLogo)}" alt="" style="max-height:74px;max-width:100%;object-fit:contain"><button type="button" class="upload-clear" data-act="clearLogo">إزالة الشعار</button>`
+                    : `${ic('img')}<span style="font-size:12.5px;font-weight:600">اضغط لرفع الشعار</span>`}
+        </div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button type="submit" class="btn pri" style="flex:1">${ic('check','sm')}<span>${editing?'حفظ التعديل':'إضافة المصرف'}</span></button>
+        ${editing?`<button type="button" class="btn danger" data-act="askDeleteBank">${ic('trash','sm')}</button>`:''}
+      </div>
+    </form>
+  </div>`;
+}
+
+function renderDonut(entries) {
+  const total = entries.reduce((a,e) => a+e.value, 0);
+  if (!total) return `<p class="mut" style="text-align:center;padding:24px 0">لا توجد بيانات للعرض.</p>`;
+  const colors = ['#0b4f56','#b58424','#1d4ed8'];
+  const r = 54, circ = 2*Math.PI*r;
+  let offset = 0;
+  const segs = entries.map((e,i) => {
+    const len = (e.value / total) * circ;
+    const svg = `<circle cx="70" cy="70" r="${r}" fill="none" stroke="${colors[i%colors.length]}" stroke-width="20" stroke-dasharray="${len.toFixed(2)} ${circ.toFixed(2)}" stroke-dashoffset="${(-offset).toFixed(2)}" transform="rotate(-90 70 70)"/>`;
+    offset += len;
+    return svg;
+  }).join('');
+  return `<div class="donut-wrap">
+    <svg width="140" height="140" viewBox="0 0 140 140" role="img" aria-label="توزيع المعاملات">
+      <circle cx="70" cy="70" r="${r}" fill="none" stroke="var(--surface-2)" stroke-width="20"/>
+      ${segs}
+      <text x="70" y="67" text-anchor="middle" fill="var(--ink)" font-size="20" font-weight="700">${total}</text>
+      <text x="70" y="84" text-anchor="middle" fill="var(--mut)" font-size="11">معاملة</text>
+    </svg>
+    <div class="donut-legend">
+      ${entries.map((e,i) => `<div class="legend-item"><div style="display:flex;align-items:center;gap:8px"><span class="legend-dot" style="background:${colors[i%colors.length]}"></span><span>${esc(e.label)}</span></div><strong class="num">${e.value} (${Math.round(e.value/total*100)}%)</strong></div>`).join('')}
+    </div>
+  </div>`;
+}
+
+function renderReports() {
+  const list = filterReport();
+  const sum = fn => list.reduce((a,t) => a+fn(t), 0);
+  const totUsd = sum(t => num(t.dollars));
+  const totSale = sum(saleOf);
+  const totDep = sum(t => num(t.deposit));
+  const totBuy = sum(t => num(t.buy));
+  const totFees = sum(t => num(t.fees));
+  const totNet = sum(netOf);
+  const avgNet = list.length ? totNet / list.length : 0;
+
+  const byBank = {};
+  list.forEach(t => {
+    if (!byBank[t.bank]) byBank[t.bank] = {net:0, count:0, usd:0};
+    byBank[t.bank].net += netOf(t);
+    byBank[t.bank].count += 1;
+    byBank[t.bank].usd += num(t.dollars);
+  });
+  const bankEntries = Object.entries(byBank).sort((a,b) => b[1].net - a[1].net);
+  const maxAbs = Math.max(1, ...bankEntries.map(x => Math.abs(x[1].net)));
+
+  const methods = ['كاش','بطاقة','حساب عملة'].map(m => ({label:m, value:list.filter(t=>t.method===m).length}));
+
+  const presets = [['all','الكل'],['today','اليوم'],['week','آخر 7 أيام'],['month','هذا الشهر'],['prev','الشهر الماضي']];
+
+  return `<div class="print-only" style="margin-bottom:16px;border-bottom:2px solid #0b4f56;padding-bottom:10px">
+    <h2 style="margin:0;color:#0b4f56">التقرير المالي — منظومة المعاملات</h2>
+    <div style="font-size:12px;color:#555">الفترة: ${ui.repFrom||'البداية'} إلى ${ui.repTo||'اليوم'} | تاريخ الطباعة: ${today()}</div>
+  </div>
+  <div class="page-head">
+    <div><h1>التقارير المالية</h1><p class="page-sub">تحليل الأرباح والأداء حسب الفترة والمصرف وطريقة الإجراء</p></div>
+    <div class="head-actions no-print">
+      <button class="btn" data-act="exportReport">${ic('download','sm')}<span>تصدير Excel</span></button>
+      <button class="btn pri" data-act="print">${ic('print','sm')}<span>طباعة التقرير</span></button>
+    </div>
+  </div>
+  <div class="toolbar no-print">
+    <div class="chips">${presets.map(([k,l])=>`<button class="chip ${ui.repPreset===k?'on':''}" data-preset="${k}">${l}</button>`).join('')}</div>
+    <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px">
+      <div class="field"><label for="r-from">من تاريخ</label><input id="r-from" type="date" value="${esc(ui.repFrom)}"></div>
+      <div class="field"><label for="r-to">إلى تاريخ</label><input id="r-to" type="date" value="${esc(ui.repTo)}"></div>
+      <div class="field"><label for="r-bank">المصرف</label><select id="r-bank"><option value="">كل المصارف</option>${db.banks.map(b=>`<option value="${esc(b)}" ${b===ui.repBank?'selected':''}>${esc(b)}</option>`).join('')}</select></div>
+      <div class="field"><label for="r-method">الإجراء</label><select id="r-method"><option value="">الكل</option>${['كاش','بطاقة','حساب عملة'].map(m=>`<option value="${m}" ${m===ui.repMethod?'selected':''}>${m}</option>`).join('')}</select></div>
+    </div>
+  </div>
+  <section class="kpis">
+    <div class="kpi"><div class="kpi-top"><span>المعاملات المنفذة</span><span class="kpi-ico ok">${ic('done','sm')}</span></div><div class="kpi-val">${fmt(list.length,0)}</div><div class="kpi-foot">متوسط الربح: ${fmt(avgNet)} د.ل</div></div>
+    <div class="kpi"><div class="kpi-top"><span>الدولارات المستلمة</span><span class="kpi-ico gold">${ic('dollar','sm')}</span></div><div class="kpi-val">$${fmt(totUsd)}</div><div class="kpi-foot">صافي الدولار</div></div>
+    <div class="kpi"><div class="kpi-top"><span>إجمالي البيع</span><span class="kpi-ico blue">${ic('wallet','sm')}</span></div><div class="kpi-val">${fmt(totSale)}</div><div class="kpi-foot">دينار ليبي</div></div>
+    <div class="kpi"><div class="kpi-top"><span>الإيداع + الشراء${totFees>0?' + مصاريف':''}</span><span class="kpi-ico warn">${ic('layers','sm')}</span></div><div class="kpi-val">${fmt(totDep+totBuy+totFees)}</div><div class="kpi-foot">إيداع ${fmt(totDep)} · شراء ${fmt(totBuy)}</div></div>
+    <div class="kpi featured"><div class="kpi-top"><span>صافي الربح</span><span class="kpi-ico">${ic('trend','sm')}</span></div><div class="kpi-val">${fmt(totNet)}</div><div class="kpi-foot">${totSale>0?`نسبة الربح ${(totNet/totSale*100).toFixed(1)}%`:'دينار ليبي'}</div></div>
+  </section>
+  <div class="rep-grid">
+    <div class="card">
+      <div class="card-title"><span>صافي الربح حسب المصرف</span><span class="sub">${bankEntries.length} مصرف</span></div>
+      ${bankEntries.length ? bankEntries.map(([b,data]) => `<div class="bar-row">
+        <div class="bar-lbl">${bankIcon(b)}<span class="txt">${esc(b)}</span></div>
+        <div class="bar-track"><div class="bar-fill ${data.net<0?'neg':''}" style="width:${Math.max(4, Math.abs(data.net)/maxAbs*100)}%"></div></div>
+        <div class="bar-val ${data.net>=0?'pos':'neg'}">${fmt(data.net)}</div>
+      </div>`).join('') : `<p class="mut" style="text-align:center;padding:24px 0">لا توجد معاملات منفذة ضمن هذه الفترة.</p>`}
+    </div>
+    <div class="card">
+      <div class="card-title"><span>التوزيع حسب طريقة الإجراء</span></div>
+      ${renderDonut(methods)}
+    </div>
+  </div>
+  ${list.length ? `<div class="table-wrap" style="margin-top:16px"><div class="table-scroll"><table>
+    <thead><tr><th>التاريخ</th><th>الزبون</th><th>المصرف</th><th>الإجراء</th><th>المستلم $</th><th>الشراء د.ل</th><th>الإيداع د.ل</th><th>البيع د.ل</th><th>الصافي د.ل</th></tr></thead>
+    <tbody>${list.map(t=>`<tr data-open="${t.id}"><td class="num">${esc(t.done||'')}</td><td><strong>${esc(t.name)}</strong></td><td>${esc(t.bank)}</td><td>${esc(t.method)}</td><td class="num">$${fmt(t.dollars)}</td><td class="num">${fmt(t.buy)}</td><td class="num">${fmt(t.deposit)}</td><td class="num">${fmt(saleOf(t))}</td><td class="num ${netOf(t)>=0?'pos':'neg'}">${fmt(netOf(t))}</td></tr>`).join('')}</tbody>
+    <tfoot><tr style="background:var(--surface-2);font-weight:700"><td colspan="4">الإجمالي (${list.length} معاملة)</td><td class="num">$${fmt(totUsd)}</td><td class="num">${fmt(totBuy)}</td><td class="num">${fmt(totDep)}</td><td class="num">${fmt(totSale)}</td><td class="num ${totNet>=0?'pos':'neg'}">${fmt(totNet)}</td></tr></tfoot>
+  </table></div></div>`:''}`;
+}
+
+function renderSettings() {
+  const bytes = storageBytes();
+  const limit = 5 * 1024 * 1024;
+  const pct = Math.min(100, Math.round(bytes / (500*1048576) * 100));
+  const meterCls = pct > 80 ? 'bad' : pct > 55 ? 'warn' : '';
+
+  return `<div class="page-head">
+    <div><h1>الإعدادات والنسخ الاحتياطي</h1><p class="page-sub">الأمان، المظهر، حفظ واسترجاع بياناتك</p></div>
+  </div>
+  <div class="grid two" style="align-items:start">
+    <div style="display:flex;flex-direction:column;gap:14px">
+      <div class="card">
+        <div class="card-title"><span>المظهر العام</span></div>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:12px">
+          <div><div style="font-weight:600">الوضع ${db.theme==='dark'?'الداكن':'الفاتح'}</div><div class="mut" style="font-size:12.5px">مريح للعين أثناء العمل الطويل</div></div>
+          <button class="btn" data-act="theme">${ic(db.theme==='dark'?'sun':'moon','sm')}<span>تبديل إلى ${db.theme==='dark'?'الفاتح':'الداكن'}</span></button>
+        </div>
+      </div>
+
+      <form id="pinForm" class="card">
+        <div class="card-title"><span>الحماية والرمز السري (PIN)</span><span class="badge ${db.pin?'done':'run'}">${db.pin?'مفعّل':'غير مفعّل'}</span></div>
+        <div class="field" style="margin-bottom:12px"><label for="s-pin">رمز سري جديد (4 أرقام — اتركه فارغاً لإلغاء القفل)</label><input id="s-pin" name="pin" type="password" inputmode="numeric" maxlength="4" placeholder="••••"></div>
+        <label class="check-item" style="margin-bottom:14px"><input type="checkbox" name="auto" ${db.auto?'checked':''}><span>القفل التلقائي بعد 5 دقائق دون استخدام</span></label>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button type="submit" class="btn pri">${ic('lock','sm')}<span>حفظ إعدادات الأمان</span></button>
+          ${db.pin?`<button type="button" class="btn" data-act="lock">قفل الآن</button>`:''}
+        </div>
+      </form>
+
+      <div class="card">
+        <div class="card-title"><span>مساحة التخزين المحلية</span><span class="num mut" style="font-size:12.5px" dir="ltr">${fmtBytes(bytes)}</span></div>
+        <div class="meter"><div class="${meterCls}" style="width:${pct}%"></div></div>
+        <p class="mut" style="font-size:12.5px;margin:0">${storageOk?'تُحفظ جميع البيانات والصور محلياً داخل متصفحك بدون رفعها لأي خادم.':'تحذير: تعذر الوصول لمساحة الحفظ المحلية في المتصفح.'}</p>
+      </div>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:14px">
+      <div class="card">
+        <div class="card-title"><span>النسخ الاحتياطي والاسترجاع</span></div>
+        <p class="mut" style="font-size:13px;margin:0 0 14px">ننصح بتنزيل نسخة احتياطية دورياً لحفظ معاملاتك وصورك بأمان على جهازك أو نقلها لجهاز آخر.</p>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-bottom:12px">
+          <button class="btn pri full" data-act="backupDownload">${ic('download','sm')}<span>تنزيل نسخة (JSON)</span></button>
+          <label class="btn full" style="margin:0;cursor:pointer">${ic('upload','sm')}<span>استرجاع من ملف</span><input type="file" id="restoreFile" accept=".json,application/json" style="display:none"></label>
+        </div>
+        <button class="btn full" data-act="exportAll">${ic('file','sm')}<span>تصدير كل المعاملات إلى Excel (CSV)</span></button>
+        <details style="margin-top:14px">
+          <summary style="cursor:pointer;font-size:13px;font-weight:600;color:var(--mut)">نسخ أو لصق النص الاحتياطي يدوياً</summary>
+          <div style="margin-top:10px">
+            <textarea id="bkText" rows="4" placeholder="الصق نص النسخة الاحتياطية هنا..."></textarea>
+            <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap">
+              <button type="button" class="btn sm" data-act="copyBackup">${ic('copy','sm')}<span>نسخ البيانات</span></button>
+              <button type="button" class="btn sm" data-act="restoreText">استرجاع من النص</button>
+            </div>
+          </div>
+        </details>
+      </div>
+
+      <div class="card" style="border-color:var(--bad-soft)">
+        <div class="card-title" style="color:var(--bad)"><span>منطقة الخطر</span></div>
+        <p class="mut" style="font-size:13px;margin:0 0 12px">مسح جميع المعاملات والبيانات المحفوظة في المتصفح (لا يمكن التراجع إلا إذا كان لديك نسخة احتياطية).</p>
+        <button class="btn danger" data-act="askResetAll">${ic('trash','sm')}<span>مسح كل البيانات</span></button>
+      </div>
+    </div>
+  </div>`;
+}
+
+function renderLock() {
+  return `<div class="lock-screen">
+    <div class="lock-box">
+      <div class="brand-mark" style="margin:0 auto 12px;width:48px;height:48px;border-radius:14px">${ic('logo','lg')}</div>
+      <h2 style="margin:0 0 4px;font-size:20px">منظومة المعاملات</h2>
+      <div class="mut" style="font-size:13px">أدخل الرمز السري المكون من 4 أرقام</div>
+      <div class="lock-dots ${ui.pinShake?'shake':''}">
+        ${[0,1,2,3].map(i=>`<span class="lock-dot ${i<ui.pinInput.length?'on':''}"></span>`).join('')}
+      </div>
+      <div class="pad">
+        ${[1,2,3,4,5,6,7,8,9,'clear',0,'del'].map(k => {
+          if (k==='clear') return `<button class="aux" data-pin="clear">مسح</button>`;
+          if (k==='del') return `<button class="aux" data-pin="del">حذف</button>`;
+          return `<button data-pin="${k}">${k}</button>`;
+        }).join('')}
+      </div>
+      <div class="lock-err">${esc(ui.pinErr)}</div>
+    </div>
+  </div>`;
+}
+
+function renderModal() {
+  if (!ui.modal) return '';
+  const {title, body, okLabel, danger, onOk} = ui.modal;
+  return `<div class="modal-bg" data-backdrop="closeModal">
+    <div class="modal">
+      <h3>${esc(title)}</h3>
+      <p>${esc(body)}</p>
+      <div class="modal-actions">
+        <button class="btn" data-act="closeModal">إلغاء</button>
+        <button class="btn ${danger?'danger':'pri'}" data-act="confirmModal">${esc(okLabel||'تأكيد')}</button>
+      </div>
+    </div>
+  </div>`;
+}
+
+function renderLightbox() {
+  if (!ui.lightbox) return '';
+  return `<div class="lightbox-bg" data-backdrop="closeLightbox">
+    <img src="${esc(ui.lightbox.src)}" alt="${esc(ui.lightbox.cap)}">
+    <div class="lightbox-bar">
+      <span>${esc(ui.lightbox.cap)}</span>
+      <button class="btn sm" style="background:rgba(255,255,255,.15);color:#fff;border-color:rgba(255,255,255,.25)" data-act="closeLightbox">${ic('x','sm')}<span>إغلاق</span></button>
+    </div>
+  </div>`;
+}
+
+function render() {
+  const root = $('#root');
+  if (ui.locked && db.pin) {
+    root.innerHTML = renderLock();
     return;
   }
-  $('view').innerHTML = `<input id="q" placeholder="بحث بالاسم، الجواز، الرقم الوطني، الهاتف أو المصرف" value="${esc(q)}"><div id="list" style="margin-top:12px"></div>`;
-  $('q').oninput = e => { q = e.target.value; list(); };
-  list();
+  const curTx = ui.open ? db.tx.find(x => x.id === ui.open) : null;
+  let content = '';
+  if (curTx) content = renderDetail(curTx);
+  else if (ui.view === 'new') content = renderTxForm(null);
+  else if (ui.view === 'banks') content = renderBanks();
+  else if (ui.view === 'rep') content = renderReports();
+  else if (ui.view === 'set') content = renderSettings();
+  else content = renderListView();
+
+  root.innerHTML = `<div class="app">
+    ${renderSidebar()}
+    <div class="main-wrap">
+      ${renderTopbar()}
+      <main class="main">${content}</main>
+    </div>
+    ${renderBottomNav()}
+    ${renderMoreSheet()}
+  </div>
+  ${renderModal()}
+  ${renderLightbox()}`;
+
+  updateChecklistProgress();
 }
 
-function list(){
-  const rows = deals.filter(x => (tab === 'bought' ? x.data.bought : x.stage === tab) &&
-    ['name','passport','nid','phone','phone2','bank'].map(k => x.data[k] || '').join(' ').includes(q.trim()));
-  $('list').innerHTML = rows.map(x => `<div class="card" data-open="${x.id}"><b>${esc(x.data.name || 'بدون اسم')}</b><small>${esc(x.data.date)} ${esc(x.data.bank)} ${esc(x.data.action)}</small>الشراء: ${money(num(x.data.buy))} د.ل${x.stage==='done' ? `<br>الصافي: ${money(calc(x.data).profit)} د.ل` : ''}</div>`).join('') || '<div class="card">لا توجد معاملات هنا.</div>';
+function updateChecklistProgress() {
+  const form = $('#matchForm');
+  if (!form) return;
+  const boxes = [...form.querySelectorAll('input[type=checkbox]')];
+  const checked = boxes.filter(b => b.checked).length;
+  const cnt = $('#chkCount'), bar = $('#chkBar');
+  if (cnt) cnt.textContent = `${checked} / ${boxes.length}`;
+  if (bar) bar.style.width = `${Math.round(checked / boxes.length * 100)}%`;
 }
 
-// إضافة أو تعديل: كل الخانات اختيارية
-function form(deal){
-  const d = deal ? deal.data : {date: today(), bought: tab === 'bought'};
-  $('view').innerHTML = `<form id="f" class="card">
-  ${deal ? '' : `<label>نوع المعاملة<select name="bought"><option value="">مطابقة (مازالت مش جاهزة)</option><option value="1" ${d.bought?'selected':''}>مشتراة جاهزة</option></select></label>`}
-  ${field('name','اسم الزبون',d)}<label><span id="dl">تاريخ المطابقة</span><input name="date" type="date" value="${esc(d.date)}"></label>
-  ${field('passport','رقم الجواز',d)}${field('nid','الرقم الوطني',d,'text','numeric')}${field('phone','الهاتف المربوط بالمنصة',d,'tel')}${field('phone2','هاتف التواصل',d,'tel')}
-  ${pick('bank','المصرف',BANKS,d)}${pick('action','إجراء الطلب',['','كاش','بطاقة','حساب عملة'],d)}${field('buy','سعر شراء المعاملة (د.ل)',d,'text','decimal')}
-  <label>صورة الجواز<input id="p1" type="file" accept="image/*"></label><label>صورة الرقم الوطني<input id="p2" type="file" accept="image/*"></label>
-  <label>ملاحظات<textarea name="notes">${esc(d.notes)}</textarea></label><button class="main">حفظ</button></form>`;
-  const isBought = () => deal ? !!d.bought : !!$('f').elements.bought.value;
-  const label = () => $('dl').textContent = isBought() ? 'تاريخ الشراء' : 'تاريخ المطابقة';
-  label(); $('f').onchange = label;
-  $('f').onsubmit = async e => {
-    e.preventDefault(); const btn = e.submitter; btn.disabled = true;
-    const data = {...d, ...Object.fromEntries(new FormData($('f'))), bought: isBought()};
-    const req = deal ? sb.from('deals').update({data}).eq('id', deal.id) : sb.from('deals').insert({data, stage: data.bought ? 'exec' : 'match'});
-    const {data: row, error} = await req.select().single();
-    if (error) { btn.disabled = false; return fail(error); }
-    let bad = null;
-    for (const [input,name] of [['p1','passport'],['p2','nid']]) {
-      const file = $(input).files[0]; if (!file) continue;
-      try {
-        const r = await sb.storage.from('kyc-docs').upload(`${uid}/${row.id}/${name}.jpg`, await shrink(file), {upsert:true, contentType:'image/jpeg'});
-        if (r.error) bad = r.error;
-      } catch (err) { bad = {message:'تعذرت قراءة الصورة'}; }
+function resetDrafts() {
+  ui.draftImg1 = ui.draftImg2 = ui.draftLogo = null;
+  ui.draftImg1Clear = ui.draftImg2Clear = ui.draftLogoClear = false;
+}
+
+function handlePinKey(k) {
+  ui.pinErr = ''; ui.pinShake = false;
+  if (k === 'clear') ui.pinInput = '';
+  else if (k === 'del') ui.pinInput = ui.pinInput.slice(0,-1);
+  else if (ui.pinInput.length < 4) ui.pinInput += k;
+
+  if (ui.pinInput.length === 4) {
+    if (ui.pinInput === db.pin) {
+      ui.locked = false; ui.pinInput = ''; ui.pinErr = '';
+      lastActive = Date.now();
+    } else {
+      ui.pinInput = ''; ui.pinErr = 'الرمز السري غير صحيح، حاول مجدداً'; ui.pinShake = true;
     }
-    tab = data.bought ? 'bought' : row.stage; await load();
-    if (bad) fail({message:'المعاملة انحفظت لكن الصورة لا: ' + bad.message});
-  };
-}
-
-// تصغير الصورة قبل الرفع لتوفير المساحة
-function shrink(file){
-  return new Promise((ok, no) => {
-    const img = new Image();
-    img.onload = () => {
-      const s = Math.min(1, 1400 / Math.max(img.width, img.height)), c = document.createElement('canvas');
-      c.width = img.width * s; c.height = img.height * s;
-      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
-      URL.revokeObjectURL(img.src); c.toBlob(b => b ? ok(b) : no(), 'image/jpeg', .75);
-    };
-    img.onerror = no; img.src = URL.createObjectURL(file);
-  });
-}
-
-async function open(deal){
-  const d = {method:'كاش', execDate: today(), ...deal.data};
-  const rows = [['المصرف',d.bank],['رقم الجواز',d.passport],['الرقم الوطني',d.nid],['الهاتف المربوط',d.phone],['هاتف التواصل',d.phone2],['إجراء الطلب',d.action],['سعر الشراء',d.buy],['التاريخ',d.date],['ملاحظات',d.notes]];
-  const exec = deal.stage === 'match' ? '<button class="main" id="next">تمت المطابقة، حوّل للتنفيذ</button>' : `<form id="x" class="card"><h3>إتمام التنفيذ</h3>${field('execDate','تاريخ التنفيذ',d,'date')}${pick('method','طريقة السحب',['كاش','بطاقة'],d)}${field('deposit','قيمة الإيداع (د.ل)',d,'text','decimal')}${field('extra','مصاريف إضافية (د.ل)',d,'text','decimal')}${field('usd','المستلم بعد السحب ($)',d,'text','decimal')}${field('rate','سعر بيع الدولار (د.ل)',d,'text','decimal')}<div class="card profit" id="res" style="margin-top:10px"></div><button class="main">${deal.stage==='done'?'حفظ التعديل':'تأكيد التنفيذ'}</button></form>`;
-  $('view').innerHTML = `<div class="card"><h2>${esc(d.name || 'بدون اسم')}</h2>${rows.map(([a,b]) => `<small>${a}</small>${esc(b || '—')}`).join('')}<div id="pics"></div><button id="edit">تعديل البيانات</button></div>${exec}${deal.stage !== 'match' && !(d.bought && deal.stage==='exec') ? '<button id="back">إرجاع للمرحلة السابقة</button>' : ''}<button class="del" id="del">حذف المعاملة</button>`;
-  scrollTo(0,0);
-  const save = async (patch, to) => {
-    const {error} = await sb.from('deals').update(patch).eq('id', deal.id);
-    if (error) return fail(error);
-    tab = to; await load();
-  };
-  $('edit').onclick = () => form(deal);
-  if ($('next')) $('next').onclick = () => save({stage:'exec'}, 'exec');
-  if ($('back')) $('back').onclick = () => { const s = deal.stage === 'done' ? 'exec' : 'match'; save({stage:s}, s); };
-  if ($('x')) {
-    const read = () => ({...deal.data, ...Object.fromEntries(new FormData($('x')))});
-    const update = () => { const v = read(), r = calc(v); $('res').innerHTML = `إجمالي البيع: ${money(r.sale)} د.ل<br>ناقص الإيداع: ${money(num(v.deposit))}<br>ناقص سعر الشراء: ${money(num(v.buy))}<br>ناقص المصاريف: ${money(num(v.extra))}<h2>صافي الربح: <bdi dir="ltr">${money(r.profit)}</bdi></h2>`; };
-    $('x').oninput = update; update();
-    $('x').onsubmit = e => { e.preventDefault(); save({data: read(), stage:'done'}, 'done'); };
   }
-  const store = sb.storage.from('kyc-docs'), dir = `${uid}/${deal.id}`, box = $('pics');
-  const files = ((await store.list(dir)).data || []).map(f => `${dir}/${f.name}`);
-  $('del').onclick = async () => {
-    if (!confirm('متأكد من حذف المعاملة؟')) return;
-    if (files.length) await store.remove(files);
-    const {error} = await sb.from('deals').delete().eq('id', deal.id);
-    if (error) return fail(error);
-    await load();
-  };
-  if (files.length) box.innerHTML = ((await store.createSignedUrls(files, 600)).data || []).map(l => `<p><img src="${esc(l.signedUrl)}" alt="مستند"></p>`).join('');
+  render();
 }
 
-$('nav').onclick = e => { const t = e.target.dataset.tab; if (t) show(t); };
-$('view').onclick = e => { const c = e.target.closest('[data-open]'); if (c) open(deals.find(x => x.id === c.dataset.open)); };
-$('out').onclick = () => sb.auth.signOut();
+function applyRestoreData(obj) {
+  if (!obj || !Array.isArray(obj.tx) || !Array.isArray(obj.banks)) {
+    toast('الملف أو النص لا يحتوي على بيانات صالحة للمنظومة', 'bad');
+    return;
+  }
+  db.tx = obj.tx;
+  db.banks = obj.banks.length ? obj.banks : [...DEFAULT_BANKS];
+  db.logos = obj.logos || {};
+  if (typeof obj.pin === 'string') db.pin = obj.pin;
+  if (typeof obj.auto === 'boolean') db.auto = obj.auto;
+  if (obj.theme === 'dark' || obj.theme === 'light') {
+    db.theme = obj.theme;
+    document.documentElement.setAttribute('data-theme', db.theme);
+  }
+  if (save()) {
+    ui.open = null; ui.view = 'home';
+    toast(`تم استرجاع ${db.tx.length} معاملة بنجاح`, 'ok');
+    render();
+  }
+}
 
-sb.auth.onAuthStateChange((event, session) => setTimeout(async () => {
-  const id = session?.user.id || null;
-  if (id === uid && event !== 'INITIAL_SESSION') return;
-  uid = id; $('nav').hidden = $('out').hidden = !id; $('msg').textContent = '';
-  if (!id) { deals = []; q = ''; $('title').textContent = 'منظومة المعاملات'; return authView(); }
-  const m = await sb.from('merchants').select('business_name').maybeSingle();
-  $('title').textContent = m.data?.business_name || 'منظومة المعاملات';
-  tab = 'home'; load();
-}, 0));
+function loadDemoData() {
+  const sample = [
+    {id:Date.now()-400000, stage:'done', name:'محمد أحمد السنوسي', date:daysAgo(6), done:daysAgo(2), passport:'L4829104', nid:'119910445512', phone:'0912345678', contact:'0922345678', bank:'مصرف الجمهورية', method:'كاش', draw:'كاش', buy:3200, deposit:18600, fees:50, dollars:4000, rate:6.35, note:'زبون دائم، تمت المعاملة بسلاسة'},
+    {id:Date.now()-300000, stage:'done', name:'سالم علي الورفلي', date:daysAgo(4), done:daysAgo(1), passport:'L5910234', nid:'119880223344', phone:'0923456789', contact:'', bank:'المصرف التجاري الوطني', method:'بطاقة', draw:'بطاقة', buy:2800, deposit:18550, fees:0, dollars:3980, rate:6.30, note:'تم استلام البطاقة وسحب الرصيد'},
+    {id:Date.now()-200000, stage:'run', name:'فاطمة عمر الترهوني', date:daysAgo(2), passport:'L7723109', nid:'219950667788', phone:'0918765432', contact:'0918765432', bank:'مصرف النوران', method:'حساب عملة', buy:3000, note:'تمت المطابقة وبانتظار إيداع الصرف', matchedAt:new Date().toISOString()},
+    {id:Date.now()-100000, stage:'match', name:'عبدالرحمن حسن الزنتاني', date:today(), passport:'L6102938', nid:'119940112233', phone:'0945566778', contact:'0945566778', bank:'مصرف التجارة والتنمية', method:'كاش', buy:2950, note:'بانتظار مراجعة صلاحية الجواز'}
+  ];
+  db.tx = sample;
+  if (save()) { toast('تم تحميل 4 معاملات نموذجية للتجربة', 'ok'); render(); }
+}
+
+/* ---------- Event Listeners ---------- */
+document.addEventListener('click', e => {
+  if (e.target.dataset && e.target.dataset.backdrop) {
+    const bd = e.target.dataset.backdrop;
+    if (bd === 'closeMore') ui.moreOpen = false;
+    else if (bd === 'closeModal') ui.modal = null;
+    else if (bd === 'closeLightbox') ui.lightbox = null;
+    render(); return;
+  }
+  const pinBtn = e.target.closest('[data-pin]');
+  if (pinBtn) { handlePinKey(pinBtn.dataset.pin); return; }
+
+  const navBtn = e.target.closest('[data-nav]');
+  if (navBtn) {
+    ui.view = navBtn.dataset.nav;
+    ui.open = null; ui.editing = false; ui.moreOpen = false;
+    ui.bankEdit = null; resetDrafts();
+    render(); window.scrollTo({top:0});
+    return;
+  }
+
+  const copyEl = e.target.closest('[data-copy]');
+  if (copyEl) { e.stopPropagation(); copyText(copyEl.dataset.copy, copyEl.dataset.label||'البيان'); return; }
+
+  const lbEl = e.target.closest('[data-lightbox]');
+  if (lbEl) { ui.lightbox = {src:lbEl.dataset.lightbox, cap:lbEl.dataset.cap||'مستند'}; render(); return; }
+
+  const methodBtn = e.target.closest('[data-method]');
+  if (methodBtn) { ui.fm = methodBtn.dataset.method; render(); return; }
+
+  const presetBtn = e.target.closest('[data-preset]');
+  if (presetBtn) {
+    const p = presetBtn.dataset.preset; ui.repPreset = p;
+    if (p==='all') { ui.repFrom=''; ui.repTo=''; }
+    else if (p==='today') { ui.repFrom=today(); ui.repTo=today(); }
+    else if (p==='week') { ui.repFrom=daysAgo(6); ui.repTo=today(); }
+    else if (p==='month') { ui.repFrom=monthStart(0); ui.repTo=monthEnd(0); }
+    else if (p==='prev') { ui.repFrom=monthStart(-1); ui.repTo=monthEnd(-1); }
+    render(); return;
+  }
+
+  const bankCard = e.target.closest('[data-bank]');
+  if (bankCard) { ui.bankEdit = +bankCard.dataset.bank; resetDrafts(); render(); return; }
+
+  const actEl = e.target.closest('[data-act]');
+  if (actEl) {
+    const act = actEl.dataset.act;
+    const t = ui.open ? db.tx.find(x => x.id === ui.open) : null;
+    if (act === 'theme') {
+      db.theme = db.theme === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', db.theme);
+      save(); render();
+    } else if (act === 'lock') {
+      ui.locked = true; ui.pinInput = ''; ui.pinErr = ''; render();
+    } else if (act === 'more') { ui.moreOpen = true; render(); }
+    else if (act === 'closeMore') { ui.moreOpen = false; render(); }
+    else if (act === 'closeModal') { ui.modal = null; render(); }
+    else if (act === 'confirmModal') { const fn = ui.modal?.onOk; ui.modal = null; if (fn) fn(); render(); }
+    else if (act === 'closeLightbox') { ui.lightbox = null; render(); }
+    else if (act === 'goHome') { ui.view='home'; ui.open=null; ui.editing=false; resetDrafts(); render(); }
+    else if (act === 'closeTx') { ui.open=null; ui.editing=false; resetDrafts(); render(); }
+    else if (act === 'editTx') { ui.editing=true; resetDrafts(); render(); }
+    else if (act === 'cancelEdit') { ui.editing=false; resetDrafts(); render(); }
+    else if (act === 'print') { window.print(); }
+    else if (act === 'clearFilters') { ui.q=''; ui.fm=''; ui.fb=''; ui.sort='newest'; render(); }
+    else if (act === 'modeTable') { ui.listMode='table'; render(); }
+    else if (act === 'modeCards') { ui.listMode='cards'; render(); }
+    else if (act === 'loadDemo') { loadDemoData(); }
+    else if (act === 'clearImg1') { e.preventDefault(); ui.draftImg1=null; ui.draftImg1Clear=true; render(); }
+    else if (act === 'clearImg2') { e.preventDefault(); ui.draftImg2=null; ui.draftImg2Clear=true; render(); }
+    else if (act === 'clearLogo') { e.preventDefault(); ui.draftLogo=null; ui.draftLogoClear=true; render(); }
+    else if (act === 'cancelBank') { ui.bankEdit=null; resetDrafts(); render(); }
+    else if (act === 'checkAll') {
+      const f = $('#matchForm');
+      if (f) { f.querySelectorAll('input[type=checkbox]').forEach(c => c.checked = true); updateChecklistProgress(); }
+    } else if (act === 'undoStage' && t) {
+      t.stage = (t.stage === 'done' || t.bought) ? 'run' : 'match';
+      if (save()) { ui.view = t.stage; toast('تم إرجاع المعاملة للمرحلة السابقة'); render(); }
+    } else if (act === 'askDelete' && t) {
+      ui.modal = {
+        title:'تأكيد حذف المعاملة',
+        body:`هل أنت متأكد من حذف معاملة «${t.name}»؟ لا يمكن التراجع عن هذا الإجراء.`,
+        okLabel:'نعم، احذف', danger:true,
+        onOk:() => {
+          db.tx = db.tx.filter(x => x.id !== t.id);
+          ui.open = null; ui.editing = false;
+          if (save()) toast('تم حذف المعاملة', 'ok');
+        }
+      };
+      render();
+    } else if (act === 'askDeleteBank' && ui.bankEdit !== null) {
+      const bName = db.banks[ui.bankEdit];
+      const used = db.tx.filter(x => x.bank === bName).length;
+      if (used > 0) {
+        toast(`لا يمكن حذف «${bName}» لأنه مرتبط بـ ${used} معاملة.`, 'bad');
+        return;
+      }
+      ui.modal = {
+        title:'حذف مصرف',
+        body:`هل تريد حذف «${bName}» من قائمة المصارف؟`,
+        okLabel:'حذف', danger:true,
+        onOk:() => {
+          db.banks.splice(ui.bankEdit, 1); delete db.logos[bName];
+          ui.bankEdit = null; resetDrafts();
+          if (save()) toast('تم حذف المصرف', 'ok');
+        }
+      };
+      render();
+    } else if (act === 'exportList') {
+      exportCSV(filterTx(ui.view), `muamalat-${ui.view}-${today()}.csv`);
+    } else if (act === 'exportReport') {
+      exportCSV(filterReport(), `muamalat-report-${today()}.csv`);
+    } else if (act === 'exportAll') {
+      exportCSV(db.tx, `muamalat-all-${today()}.csv`);
+    } else if (act === 'backupDownload') {
+      exportBackupJSON();
+    } else if (act === 'copyBackup') {
+      const s = JSON.stringify(db);
+      const ta = $('#bkText'); if (ta) ta.value = s;
+      copyText(s, 'بيانات النسخة الاحتياطية');
+    } else if (act === 'restoreText') {
+      try {
+        const parsed = JSON.parse($('#bkText')?.value || '');
+        ui.modal = {
+          title:'تأكيد استرجاع البيانات',
+          body:`سيتم استبدال البيانات الحالية بـ ${parsed.tx?.length||0} معاملة و ${parsed.banks?.length||0} مصرف. هل تريد المتابعة؟`,
+          okLabel:'استرجاع الآن', danger:true,
+          onOk:() => applyRestoreData(parsed)
+        };
+        render();
+      } catch (err) { toast('النص الملصوق ليس نسخة احتياطية صحيحة', 'bad'); }
+    } else if (act === 'askResetAll') {
+      ui.modal = {
+        title:'مسح جميع البيانات؟',
+        body:`سيتم حذف جميع المعاملات (${db.tx.length}) وإعادة ضبط الإعدادات. تأكد أنك نزّلت نسخة احتياطية أولاً.`,
+        okLabel:'مسح نهائي', danger:true,
+        onOk:() => {
+          db = {tx:[], banks:[...DEFAULT_BANKS], pin:'', auto:false, logos:{}, theme:db.theme};
+          ui.open=null; ui.view='home'; ui.locked=false;
+          if (save()) toast('تم مسح جميع البيانات', 'ok');
+        }
+      };
+      render();
+    }
+    return;
+  }
+
+  const openRow = e.target.closest('[data-open]');
+  if (openRow) {
+    ui.open = +openRow.dataset.open; ui.editing = false; resetDrafts();
+    render(); window.scrollTo({top:0});
+  }
+});
+
+document.addEventListener('submit', e => {
+  e.preventDefault();
+  const f = e.target;
+  const fd = new FormData(f);
+
+  if (f.id === 'txForm') {
+    const name = String(fd.get('name')||'').trim();
+    const date = String(fd.get('date')||'').trim();
+    const passport = String(fd.get('passport')||'').trim();
+    const nid = String(fd.get('nid')||'').replace(/\D/g,'');
+    const phone = String(fd.get('phone')||'').trim();
+    const contact = String(fd.get('contact')||'').trim();
+    const bank = String(fd.get('bank')||'').trim();
+    const method = String(fd.get('method')||'كاش');
+    const buy = num(fd.get('buy'));
+    const note = String(fd.get('note')||'').trim();
+
+    if (buy < 0) return toast('سعر الشراء غير صحيح', 'bad');
+
+    const t = ui.open ? db.tx.find(x => x.id === ui.open) : null;
+    const backup = JSON.stringify(db.tx);
+    const data = {name, date, passport, nid, phone, contact, bank, method, buy, note};
+    const bought = t ? !!t.bought : !!fd.get('kind');
+
+    if (ui.draftImg1Clear) data.img1 = '';
+    else if (ui.draftImg1) data.img1 = ui.draftImg1;
+    if (ui.draftImg2Clear) data.img2 = '';
+    else if (ui.draftImg2) data.img2 = ui.draftImg2;
+
+    if (t) {
+      Object.assign(t, data);
+    } else {
+      db.tx.unshift({...data, id:Date.now(), stage: bought ? 'run' : 'match', bought, createdAt:new Date().toISOString()});
+    }
+
+    if (!save()) {
+      db.tx = JSON.parse(backup);
+      return;
+    }
+    resetDrafts();
+    if (t) {
+      ui.editing = false;
+      toast('تم حفظ التعديلات بنجاح', 'ok');
+    } else {
+      ui.view = bought ? 'bought' : 'match'; ui.open = null;
+      toast('تم حفظ المعاملة', 'ok');
+    }
+    render(); window.scrollTo({top:0});
+  } else if (f.id === 'matchForm') {
+    const t = db.tx.find(x => x.id === ui.open);
+    if (!t) return;
+    t.stage = 'run';
+    t.matchedAt = new Date().toISOString();
+    if (save()) { ui.open = null; ui.view = 'run'; toast('تمت المطابقة ونُقلت المعاملة إلى قيد التنفيذ', 'ok'); render(); window.scrollTo({top:0}); }
+  } else if (f.id === 'execForm') {
+    const t = db.tx.find(x => x.id === ui.open);
+    if (!t) return;
+    const done = String(fd.get('done')||'').trim() || today();
+    const draw = String(fd.get('draw')||'كاش');
+    const deposit = num(fd.get('deposit'));
+    const fees = num(fd.get('fees'));
+    const dollars = num(fd.get('dollars'));
+    const rate = num(fd.get('rate'));
+    // بدون دولار وسعر بيع تنحفظ وتقعد قيد التنفيذ، باش ما يطلعش ربح غلط
+    if (t.stage !== 'done' && (dollars <= 0 || rate <= 0)) {
+      Object.assign(t, {done, draw, deposit, fees, dollars, rate});
+      if (save()) { toast('تم الحفظ، وتقعد قيد التنفيذ لين تكتب الدولار وسعر البيع', 'ok'); render(); }
+      return;
+    }
+    const wasDone = t.stage === 'done';
+    Object.assign(t, {done, draw, deposit, fees, dollars, rate, stage:'done'});
+    if (save()) {
+      if (!wasDone) { ui.open = null; ui.view = 'done'; }
+      toast(wasDone?'تم تحديث بيانات التنفيذ':'تم تنفيذ المعاملة وحساب صافي الربح', 'ok');
+      render(); window.scrollTo({top:0});
+    }
+  } else if (f.id === 'bankForm') {
+    const name = String(fd.get('bname')||'').trim();
+    if (!name) return toast('يرجى إدخال اسم المصرف', 'bad');
+    const oldName = ui.bankEdit !== null ? db.banks[ui.bankEdit] : null;
+    if (name !== oldName && db.banks.includes(name)) return toast('هذا المصرف موجود بالفعل في القائمة', 'bad');
+
+    let logo = oldName ? db.logos[oldName] : '';
+    if (ui.draftLogoClear) logo = '';
+    else if (ui.draftLogo) logo = ui.draftLogo;
+
+    if (oldName === null) db.banks.push(name);
+    else {
+      db.banks[ui.bankEdit] = name;
+      db.tx.forEach(t => { if (t.bank === oldName) t.bank = name; });
+      delete db.logos[oldName];
+    }
+    if (logo) db.logos[name] = logo;
+    if (save()) {
+      ui.bankEdit = null; resetDrafts();
+      toast(oldName?'تم تحديث بيانات المصرف':'تمت إضافة المصرف بنجاح', 'ok');
+      render();
+    }
+  } else if (f.id === 'pinForm') {
+    const pin = String(fd.get('pin')||'').trim();
+    if (pin && !/^\d{4}$/.test(pin)) return toast('الرمز السري يجب أن يتكون من 4 أرقام', 'bad');
+    db.pin = pin;
+    db.auto = !!fd.get('auto');
+    if (save()) { toast(pin?'تم تفعيل الرمز السري وحفظ الإعدادات':'تم إلغاء الرمز السري وحفظ الإعدادات', 'ok'); render(); }
+  }
+});
+
+document.addEventListener('input', e => {
+  const id = e.target.id;
+  if (id === 'q') {
+    ui.q = e.target.value;
+    const list = filterTx(ui.view);
+    const box = $('#listContainer'), rc = $('#rowCount');
+    if (box) box.innerHTML = renderRowsMarkup(list);
+    if (rc) rc.textContent = `النتائج: ${list.length}`;
+  } else if (id === 'bankQ') {
+    ui.bankQ = e.target.value;
+    const pos = e.target.selectionStart;
+    render();
+    const el = $('#bankQ'); if (el) { el.focus(); el.setSelectionRange(pos, pos); }
+  } else if (id === 'f-nid') {
+    e.target.value = e.target.value.replace(/\D/g,'').slice(0,12);
+    const c = $('#nidCount'); if (c) c.textContent = `${e.target.value.length}/12`;
+  } else if (e.target.closest('#execForm')) {
+    const f = $('#execForm');
+    const t = db.tx.find(x => x.id === ui.open);
+    const box = $('#calcBox');
+    if (f && t && box) {
+      box.innerHTML = calcMarkup(num(t.buy), num(f.dollars.value), num(f.rate.value), num(f.deposit.value), num(f.fees.value));
+    }
+  }
+});
+
+document.addEventListener('change', async e => {
+  const id = e.target.id;
+  if (id === 'fb') { ui.fb = e.target.value; render(); }
+  else if (id === 'sort') { ui.sort = e.target.value; render(); }
+  else if (id === 'r-from') { ui.repFrom = e.target.value; ui.repPreset=''; render(); }
+  else if (id === 'r-to') { ui.repTo = e.target.value; ui.repPreset=''; render(); }
+  else if (id === 'r-bank') { ui.repBank = e.target.value; render(); }
+  else if (id === 'r-method') { ui.repMethod = e.target.value; render(); }
+  else if (e.target.closest('#matchForm')) { updateChecklistProgress(); }
+  else if (id === 'upImg1' || id === 'upImg2' || id === 'upLogo') {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    try {
+      const dataUrl = await compressImg(file);
+      if (id === 'upImg1') { ui.draftImg1 = dataUrl; ui.draftImg1Clear = false; }
+      else if (id === 'upImg2') { ui.draftImg2 = dataUrl; ui.draftImg2Clear = false; }
+      else { ui.draftLogo = dataUrl; ui.draftLogoClear = false; }
+      render();
+    } catch (err) { toast('تعذرت قراءة الصورة، اختر ملف صورة صحيح', 'bad'); }
+  } else if (id === 'restoreFile') {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    try {
+      const text = await file.text();
+      const parsed = JSON.parse(text);
+      ui.modal = {
+        title:'تأكيد استرجاع النسخة الاحتياطية',
+        body:`الملف يحتوي على ${parsed.tx?.length||0} معاملة و ${parsed.banks?.length||0} مصرف. سيتم استبدال البيانات الحالية، هل تريد المتابعة؟`,
+        okLabel:'استرجاع الآن', danger:true,
+        onOk:() => applyRestoreData(parsed)
+      };
+      render();
+    } catch (err) { toast('تعذرت قراءة ملف النسخة الاحتياطية', 'bad'); }
+    e.target.value = '';
+  }
+});
+
+// Keyboard support for PIN lock & Escape modals
+document.addEventListener('keydown', e => {
+  if (ui.locked && db.pin) {
+    if (/^[0-9]$/.test(e.key)) handlePinKey(e.key);
+    else if (e.key === 'Backspace') handlePinKey('del');
+    else if (e.key === 'Escape') handlePinKey('clear');
+    return;
+  }
+  if (e.key === 'Escape') {
+    if (ui.lightbox) { ui.lightbox = null; render(); }
+    else if (ui.modal) { ui.modal = null; render(); }
+    else if (ui.moreOpen) { ui.moreOpen = false; render(); }
+  }
+});
+
+// Auto-lock after 5 min idle
+let lastActive = Date.now();
+for (const evt of ['click','keydown','input','touchstart']) {
+  document.addEventListener(evt, () => { lastActive = Date.now(); }, {passive:true, capture:true});
+}
+setInterval(() => {
+  if (db.auto && db.pin && !ui.locked && Date.now() - lastActive > 300000) {
+    ui.locked = true; ui.pinInput = ''; ui.pinErr = ''; render();
+  }
+}, 10000);
+
+if (idb && !readFailed && db.tx.length) save();
+render();
+})();
 </script>
 </body>
 </html>
