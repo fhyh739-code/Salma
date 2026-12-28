@@ -3,215 +3,181 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>منظومة المعاملات والزبائن</title>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600&display=swap" rel="stylesheet">
+<title>منظومة المعاملات</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#0f1c24;--card:#172833;--line:#2b4250;--text:#e8eef0;--mute:#93a8b3;--brass:#d6ad60;--bad:#ef8b80;--ok:#7fcf9f}
+:root{--t:#0b4f55;--bg:#f2f6f7;--card:#fff;--line:#d5e0e3;--ink:#10272c;--mute:#667c82}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 "IBM Plex Sans Arabic",system-ui,sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
-main{max-width:560px;margin:auto;padding:20px 16px}
-h1{font-size:1.4rem;margin:0 0 16px}h2{font-size:1.1rem;margin:24px 0 8px}
-input,select,button{font:inherit;width:100%;padding:11px 12px;margin:5px 0;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--text)}
-button{cursor:pointer}.primary{background:var(--brass);border-color:var(--brass);color:#1b1405;font-weight:600}
-button:disabled{opacity:.5}:focus-visible{outline:2px solid var(--brass)}
-.tabs{display:flex;gap:8px}.tabs .on{border-color:var(--brass);color:var(--brass)}
-.row{border-bottom:1px solid var(--line);padding:12px 0}.row small{display:block;color:var(--mute)}
-.amt{float:left;color:var(--brass);font-weight:600}
-.actions{display:flex;gap:8px}
-#msg{min-height:1.6em;color:var(--bad)}#msg.ok{color:var(--ok)}
-dialog{background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:12px;width:min(92vw,480px)}
-a{color:var(--brass)}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans Arabic",system-ui,sans-serif;padding-bottom:90px}
+header{background:var(--card);border-bottom:1px solid var(--line);padding:calc(12px + env(safe-area-inset-top)) 16px 12px;font-weight:700;display:flex;justify-content:space-between}
+main{max-width:560px;margin:auto;padding:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px}
+label{display:block;font-weight:600;margin-top:10px}
+input,select,textarea,button{font:inherit;width:100%;min-width:0;padding:11px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+input[type=date]{-webkit-appearance:none;appearance:none}
+button{cursor:pointer;font-weight:600;margin-top:10px}.main{background:var(--t);color:#fff}.del{color:#b91c1c;background:#fdecec}
+.link{width:auto;margin:0;padding:2px 10px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.grid .card{margin:0}.grid b{display:block;font-size:1.5rem}
+.profit{background:var(--t);color:#fff}
+small{color:var(--mute);display:block}
+nav{position:fixed;bottom:0;inset-inline:0;background:var(--card);border-top:1px solid var(--line);display:flex;padding:4px 4px calc(4px + env(safe-area-inset-bottom))}
+nav button{border:0;margin:0;padding:8px 0;font-size:.8rem;color:var(--mute)}nav .on{color:var(--t);background:#e5f1f2}
+img{max-width:100%;border-radius:10px}
+#msg{color:#b91c1c}[hidden]{display:none!important}
 </style>
 </head>
 <body>
-<main>
-<h1 id="title">منظومة المعاملات والزبائن</h1>
-<div id="msg" role="status"></div>
-
-<section id="auth">
-  <div class="tabs"><button id="tabIn" class="on">دخول</button><button id="tabUp">حساب جديد</button></div>
-  <form id="authForm">
-    <input id="email" type="email" placeholder="البريد الإلكتروني" autocomplete="email" required>
-    <input id="pass" type="password" placeholder="كلمة المرور (6 أحرف على الأقل)" minlength="6" required>
-    <input id="biz" placeholder="اسم النشاط التجاري (اختياري)، مثال: مكتب الأمان للصرافة" hidden>
-    <button class="primary" id="authBtn">دخول</button>
-  </form>
-</section>
-
-<section id="app" hidden>
-  <div class="tabs"><button id="tabTx" class="on">المعاملات</button><button id="tabCu">الزبائن</button><button id="out">خروج</button></div>
-  <div id="txView">
-    <form id="txForm">
-      <select id="cust"></select>
-      <select id="kind"><option>بيع عملة</option><option>شراء عملة</option><option>حوالة</option><option>أخرى</option></select>
-      <input id="amount" type="number" inputmode="decimal" step="0.001" min="0.001" placeholder="المبلغ" required>
-      <select id="cur"><option>LYD</option><option>USD</option><option>EUR</option><option>USDT</option></select>
-      <input id="notes" placeholder="ملاحظات">
-      <button class="primary">إضافة المعاملة</button>
-    </form>
-    <h2>معاملاتي الأخيرة</h2><div id="txList"></div>
-  </div>
-  <div id="cuView" hidden>
-    <form id="cuForm">
-      <input id="cname" placeholder="اسم الزبون" required>
-      <input id="phone" type="tel" placeholder="رقم الهاتف">
-      <button class="primary">إضافة الزبون</button>
-    </form>
-    <h2>زبائني</h2><div id="cuList"></div>
-  </div>
-</section>
-
-<dialog id="docs">
-  <h2>المستندات</h2>
-  <input id="file" type="file" accept="image/*,application/pdf">
-  <div id="docList"></div>
-  <button id="close">إغلاق</button>
-</dialog>
-</main>
-
+<header><span id="title">منظومة المعاملات</span><button id="out" class="link" hidden>خروج</button></header>
+<main><div id="msg" role="status"></div><div id="view"></div></main>
+<nav id="nav" hidden></nav>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
-// ضع بيانات مشروعك هنا (مفتاح anon العام فقط، وليس service_role أبداً) 
-const SUPABASE_URL = 'https://awqtirlnwavypmrqevbh.supabase.co';
-const SUPABASE_KEY = 'sb_publishable_5W1h--dQUOK965okEd-Zjg_DrWsZGLg';
-const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+const sb = supabase.createClient('https://awqtirlnwavypmrqevbh.supabase.co','sb_publishable_5W1h--dQUOK965okEd-Zjg_DrWsZGLg');
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
-const STATUS = {pending:'قيد الانتظار', completed:'مكتملة', cancelled:'ملغاة'};
-let uid = null, signup = false, leaving = false, folder = '';
+const num = v => Number(String(v ?? '').replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace('٫','.').replace(/[^\d.]/g,'')) || 0;
+const money = n => n.toLocaleString('en',{maximumFractionDigits:2});
+const today = () => new Date().toLocaleDateString('en-CA');
+const BANKS = ['','مصرف الجمهورية','مصرف شمال أفريقيا','مصرف المتوسط','المصرف الإسلامي الليبي','مصرف الاتحاد الوطني','المصرف التجاري الوطني','مصرف الوحدة','مصرف الصحاري','مصرف التجارة والتنمية','مصرف الأمان','مصرف النوران','مصرف السراي','مصرف الواحة','مصرف اليقين','مصرف الأندلس','مصرف الوفاء','مصرف التضامن','أخرى'];
+const TABS = [['home','الرئيسية'],['match','مطابقة'],['bought','مشتراة'],['new','+ جديدة'],['exec','تنفيذ'],['done','تم']];
+let uid = null, deals = [], tab = 'home', q = '';
 
-function say(text, ok){ $('msg').textContent = text; $('msg').className = ok ? 'ok' : ''; }
-function explain(e){
-  const map = {
-    invalid_credentials:'البريد أو كلمة المرور غير صحيحة.',
-    email_not_confirmed:'لم يتم تأكيد البريد. افتح رابط التأكيد في بريدك.',
-    user_already_exists:'هذا البريد مسجل من قبل، استخدم تبويب الدخول.',
-    weak_password:'كلمة المرور ضعيفة.',
-    over_email_send_rate_limit:'محاولات كثيرة لإرسال البريد، انتظر ثم أعد المحاولة.',
-    PGRST301:'انتهت الجلسة، سجّل الدخول من جديد.'
+const fail = e => $('msg').textContent = 'حدث خطأ: ' + e.message;
+const calc = d => { const sale = num(d.usd) * num(d.rate); return {sale, profit: sale - num(d.deposit) - num(d.buy) - num(d.extra)}; };
+
+const field = (k,label,d,type='text',mode='') => `<label>${label}<input name="${k}" type="${type}" inputmode="${mode}" value="${esc(d[k])}"></label>`;
+const pick = (k,label,list,d) => `<label>${label}<select name="${k}">${list.map(x => `<option value="${x}" ${d[k]===x?'selected':''}>${x || 'غير محدد'}</option>`).join('')}</select></label>`;
+
+function authView(){
+  $('view').innerHTML = `<form id="f" class="card"><label>البريد<input id="em" type="email" required></label><label>كلمة المرور<input id="pw" type="password" minlength="6" required></label><button class="main">دخول</button><button type="button" id="up">حساب جديد</button></form>`;
+  const go = async signup => {
+    if (!$('f').reportValidity()) return;
+    const c = {email:$('em').value.trim(), password:$('pw').value};
+    const {error} = await (signup ? sb.auth.signUp(c) : sb.auth.signInWithPassword(c));
+    if (error) fail(error);
   };
-  say(map[e.code] || 'حدث خطأ: ' + e.message);
-}
-// ينفذ طلباً ويعرض الخطأ، ويرجع null عند الفشل
-async function run(req){
-  const {data, error} = await req;
-  if (error) { explain(error); return null; }
-  return data ?? true;
-}
-
-function setMode(up){
-  signup = up; say('');
-  $('biz').hidden = !up;
-  $('tabUp').classList.toggle('on', up); $('tabIn').classList.toggle('on', !up);
-  $('authBtn').textContent = up ? 'إنشاء حساب والدخول' : 'دخول';
-}
-$('tabIn').onclick = () => setMode(false);
-$('tabUp').onclick = () => setMode(true);
-
-function submit(id, fn){
-  $(id).onsubmit = async e => {
-    e.preventDefault();
-    const b = e.submitter; b.disabled = true; say('');
-    try { await fn(); } catch (err) { say('تعذر الاتصال، تحقق من الإنترنت.'); }
-    b.disabled = false;
-  };
-}
-
-submit('authForm', async () => {
-  const email = $('email').value.trim(), password = $('pass').value;
-  const data = await run(signup
-    ? sb.auth.signUp({email, password, options:{
-        data:{business_name:$('biz').value.trim()},
-        emailRedirectTo: location.origin + location.pathname}})
-    : sb.auth.signInWithPassword({email, password}));
-  if (data && signup && !data.session) say('تحقق من بريدك لتأكيد الحساب، وإن كان مسجلاً من قبل فاستخدم الدخول.', true);
-});
-
-$('out').onclick = async () => { leaving = true; await sb.auth.signOut(); };
-
-sb.auth.onAuthStateChange((event, session) => setTimeout(() => show(session, event), 0));
-
-async function show(session, event){
-  const id = session?.user.id || null;
-  if (id && id === uid) return;
-  uid = id;
-  $('auth').hidden = !!id; $('app').hidden = !id;
-  if (!id) {
-    $('docs').close(); $('title').textContent = 'منظومة المعاملات والزبائن';
-    $('txList').innerHTML = $('cuList').innerHTML = $('cust').innerHTML = '';
-    if (event === 'SIGNED_OUT') say(leaving ? '' : 'انتهت الجلسة، سجّل الدخول من جديد.');
-    leaving = false; return;
-  }
-  say('');
-  const m = await run(sb.from('merchants').select('business_name').maybeSingle());
-  if (!m) return;
-  if (m === true) { say('حسابك غير مربوط بتاجر. شغّل setup.sql ثم أعد تحميل الصفحة.'); return; }
-  $('title').textContent = m.business_name || 'معاملاتي';
-  load();
+  $('f').onsubmit = e => { e.preventDefault(); go(false); };
+  $('up').onclick = () => go(true);
 }
 
 async function load(){
-  const cus = await run(sb.from('customers').select('*').order('name'));
-  const txs = await run(sb.from('transactions').select('*, customers(name)').order('created_at',{ascending:false}).limit(50));
-  if (!cus || !txs) return;
-  $('cust').innerHTML = '<option value="">بدون زبون</option>' + cus.map(c => `<option value="${c.id}">${esc(c.name)}</option>`).join('');
-  $('cuList').innerHTML = cus.map(c => `<div class="row">${esc(c.name)}<small dir="auto">${esc(c.phone)}</small>
-    <button data-docs="c_${c.id}">المستندات</button></div>`).join('') || 'لا يوجد زبائن بعد، أضف أول زبون.';
-  $('txList').innerHTML = txs.map(t => `<div class="row"><span class="amt" dir="ltr">${Number(t.amount).toLocaleString('en')} ${esc(t.currency)}</span>
-    ${esc(t.kind)}<small>${esc(t.customers?.name || 'بدون زبون')}، ${new Date(t.created_at).toLocaleDateString('ar-LY')}</small><small>${esc(t.notes)}</small>
-    <div class="actions"><select data-status="${t.id}">${Object.entries(STATUS).map(([k,v]) => `<option value="${k}" ${k===t.status?'selected':''}>${v}</option>`).join('')}</select>
-    <button data-docs="t_${t.id}">المستندات</button></div></div>`).join('') || 'لا توجد معاملات بعد، أضف أول معاملة.';
+  const {data, error} = await sb.from('deals').select('*').order('created_at',{ascending:false});
+  if (error) return fail(error);
+  deals = data; show(tab);
 }
 
-submit('txForm', async () => {
-  const ok = await run(sb.from('transactions').insert({
-    customer_id: $('cust').value || null, kind: $('kind').value,
-    amount: $('amount').value, currency: $('cur').value, notes: $('notes').value.trim()}));
-  if (ok) { $('txForm').reset(); await load(); say('تمت إضافة المعاملة.', true); }
-});
-submit('cuForm', async () => {
-  const ok = await run(sb.from('customers').insert({name:$('cname').value.trim(), phone:$('phone').value.trim()}));
-  if (ok) { $('cuForm').reset(); await load(); say('تمت إضافة الزبون.', true); }
-});
-
-function view(cu){
-  $('cuView').hidden = !cu; $('txView').hidden = cu;
-  $('tabCu').classList.toggle('on', cu); $('tabTx').classList.toggle('on', !cu);
+function show(t){
+  tab = t; $('msg').textContent = ''; scrollTo(0,0);
+  $('nav').innerHTML = TABS.map(([k,n]) => `<button data-tab="${k}" class="${k===t?'on':''}">${n}</button>`).join('');
+  if (t === 'new') return form();
+  if (t === 'home') {
+    const done = deals.filter(x => x.stage === 'done');
+    const sum = k => money(done.reduce((a,x) => a + calc(x.data)[k], 0));
+    $('view').innerHTML = '<div class="grid">' + [['إجمالي المعاملات',deals.length],['قيد التنفيذ',deals.filter(x => x.stage==='exec').length],['تم تنفيذها',done.length],['إجمالي المبيعات (د.ل)',sum('sale')]].map(([a,b]) => `<div class="card">${a}<b>${b}</b></div>`).join('') + `</div><div class="card profit" style="margin-top:10px">صافي الأرباح<h2>${sum('profit')} د.ل</h2></div>`;
+    return;
+  }
+  $('view').innerHTML = `<input id="q" placeholder="بحث بالاسم، الجواز، الرقم الوطني، الهاتف أو المصرف" value="${esc(q)}"><div id="list" style="margin-top:12px"></div>`;
+  $('q').oninput = e => { q = e.target.value; list(); };
+  list();
 }
-$('tabTx').onclick = () => view(false);
-$('tabCu').onclick = () => view(true);
 
-$('app').onchange = async e => {
-  const id = e.target.dataset.status;
-  if (id && await run(sb.from('transactions').update({status:e.target.value}).eq('id', id))) say('تم تحديث الحالة.', true);
-};
-$('app').onclick = e => {
-  const d = e.target.dataset.docs;
-  if (d) { folder = `${uid}/${d}`; $('docs').showModal(); listDocs(); }
-};
-$('close').onclick = () => $('docs').close();
-
-async function listDocs(){
-  const box = $('docList'), path = folder;
-  box.textContent = 'جارٍ التحميل…';
-  const store = sb.storage.from('kyc-docs');
-  const {data, error} = await store.list(path);
-  if (error) { box.textContent = 'تعذر تحميل المستندات: ' + error.message; return; }
-  // روابط مؤقتة صالحة 10 دقائق
-  const links = data.length ? (await store.createSignedUrls(data.map(f => `${path}/${f.name}`), 600)).data || [] : [];
-  if (path !== folder) return;
-  box.innerHTML = links.map((l,i) => `<p><a href="${esc(l.signedUrl)}" target="_blank" rel="noopener">مستند ${i+1}</a></p>`).join('') || 'لا توجد مستندات بعد.';
+function list(){
+  const rows = deals.filter(x => (tab === 'bought' ? x.data.bought : x.stage === tab) &&
+    ['name','passport','nid','phone','phone2','bank'].map(k => x.data[k] || '').join(' ').includes(q.trim()));
+  $('list').innerHTML = rows.map(x => `<div class="card" data-open="${x.id}"><b>${esc(x.data.name || 'بدون اسم')}</b><small>${esc(x.data.date)} ${esc(x.data.bank)} ${esc(x.data.action)}</small>الشراء: ${money(num(x.data.buy))} د.ل${x.stage==='done' ? `<br>الصافي: ${money(calc(x.data).profit)} د.ل` : ''}</div>`).join('') || '<div class="card">لا توجد معاملات هنا.</div>';
 }
-$('file').onchange = async () => {
-  const f = $('file').files[0]; if (!f) return;
-  $('docList').textContent = 'جارٍ الرفع…';
-  // اسم لاتيني لأن Storage يرفض الأسماء العربية
-  const ext = f.name.split('.').pop().toLowerCase().replace(/[^a-z0-9]/g,'');
-  const {error} = await sb.storage.from('kyc-docs').upload(`${folder}/${Date.now()}.${ext}`, f);
-  $('file').value = '';
-  await listDocs();
-  if (error) $('docList').insertAdjacentText('afterbegin', 'فشل الرفع (الحد 5MB، صور أو PDF): ' + error.message);
-};
+
+// إضافة أو تعديل: كل الخانات اختيارية
+function form(deal){
+  const d = deal ? deal.data : {date: today(), bought: tab === 'bought'};
+  $('view').innerHTML = `<form id="f" class="card">
+  ${deal ? '' : `<label>نوع المعاملة<select name="bought"><option value="">مطابقة (مازالت مش جاهزة)</option><option value="1" ${d.bought?'selected':''}>مشتراة جاهزة</option></select></label>`}
+  ${field('name','اسم الزبون',d)}<label><span id="dl">تاريخ المطابقة</span><input name="date" type="date" value="${esc(d.date)}"></label>
+  ${field('passport','رقم الجواز',d)}${field('nid','الرقم الوطني',d,'text','numeric')}${field('phone','الهاتف المربوط بالمنصة',d,'tel')}${field('phone2','هاتف التواصل',d,'tel')}
+  ${pick('bank','المصرف',BANKS,d)}${pick('action','إجراء الطلب',['','كاش','بطاقة','حساب عملة'],d)}${field('buy','سعر شراء المعاملة (د.ل)',d,'text','decimal')}
+  <label>صورة الجواز<input id="p1" type="file" accept="image/*"></label><label>صورة الرقم الوطني<input id="p2" type="file" accept="image/*"></label>
+  <label>ملاحظات<textarea name="notes">${esc(d.notes)}</textarea></label><button class="main">حفظ</button></form>`;
+  const isBought = () => deal ? !!d.bought : !!$('f').elements.bought.value;
+  const label = () => $('dl').textContent = isBought() ? 'تاريخ الشراء' : 'تاريخ المطابقة';
+  label(); $('f').onchange = label;
+  $('f').onsubmit = async e => {
+    e.preventDefault(); const btn = e.submitter; btn.disabled = true;
+    const data = {...d, ...Object.fromEntries(new FormData($('f'))), bought: isBought()};
+    const req = deal ? sb.from('deals').update({data}).eq('id', deal.id) : sb.from('deals').insert({data, stage: data.bought ? 'exec' : 'match'});
+    const {data: row, error} = await req.select().single();
+    if (error) { btn.disabled = false; return fail(error); }
+    let bad = null;
+    for (const [input,name] of [['p1','passport'],['p2','nid']]) {
+      const file = $(input).files[0]; if (!file) continue;
+      try {
+        const r = await sb.storage.from('kyc-docs').upload(`${uid}/${row.id}/${name}.jpg`, await shrink(file), {upsert:true, contentType:'image/jpeg'});
+        if (r.error) bad = r.error;
+      } catch (err) { bad = {message:'تعذرت قراءة الصورة'}; }
+    }
+    tab = data.bought ? 'bought' : row.stage; await load();
+    if (bad) fail({message:'المعاملة انحفظت لكن الصورة لا: ' + bad.message});
+  };
+}
+
+// تصغير الصورة قبل الرفع لتوفير المساحة
+function shrink(file){
+  return new Promise((ok, no) => {
+    const img = new Image();
+    img.onload = () => {
+      const s = Math.min(1, 1400 / Math.max(img.width, img.height)), c = document.createElement('canvas');
+      c.width = img.width * s; c.height = img.height * s;
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(img.src); c.toBlob(b => b ? ok(b) : no(), 'image/jpeg', .75);
+    };
+    img.onerror = no; img.src = URL.createObjectURL(file);
+  });
+}
+
+async function open(deal){
+  const d = {method:'كاش', execDate: today(), ...deal.data};
+  const rows = [['المصرف',d.bank],['رقم الجواز',d.passport],['الرقم الوطني',d.nid],['الهاتف المربوط',d.phone],['هاتف التواصل',d.phone2],['إجراء الطلب',d.action],['سعر الشراء',d.buy],['التاريخ',d.date],['ملاحظات',d.notes]];
+  const exec = deal.stage === 'match' ? '<button class="main" id="next">تمت المطابقة، حوّل للتنفيذ</button>' : `<form id="x" class="card"><h3>إتمام التنفيذ</h3>${field('execDate','تاريخ التنفيذ',d,'date')}${pick('method','طريقة السحب',['كاش','بطاقة'],d)}${field('deposit','قيمة الإيداع (د.ل)',d,'text','decimal')}${field('extra','مصاريف إضافية (د.ل)',d,'text','decimal')}${field('usd','المستلم بعد السحب ($)',d,'text','decimal')}${field('rate','سعر بيع الدولار (د.ل)',d,'text','decimal')}<div class="card profit" id="res" style="margin-top:10px"></div><button class="main">${deal.stage==='done'?'حفظ التعديل':'تأكيد التنفيذ'}</button></form>`;
+  $('view').innerHTML = `<div class="card"><h2>${esc(d.name || 'بدون اسم')}</h2>${rows.map(([a,b]) => `<small>${a}</small>${esc(b || '—')}`).join('')}<div id="pics"></div><button id="edit">تعديل البيانات</button></div>${exec}${deal.stage !== 'match' && !(d.bought && deal.stage==='exec') ? '<button id="back">إرجاع للمرحلة السابقة</button>' : ''}<button class="del" id="del">حذف المعاملة</button>`;
+  scrollTo(0,0);
+  const save = async (patch, to) => {
+    const {error} = await sb.from('deals').update(patch).eq('id', deal.id);
+    if (error) return fail(error);
+    tab = to; await load();
+  };
+  $('edit').onclick = () => form(deal);
+  if ($('next')) $('next').onclick = () => save({stage:'exec'}, 'exec');
+  if ($('back')) $('back').onclick = () => { const s = deal.stage === 'done' ? 'exec' : 'match'; save({stage:s}, s); };
+  if ($('x')) {
+    const read = () => ({...deal.data, ...Object.fromEntries(new FormData($('x')))});
+    const update = () => { const v = read(), r = calc(v); $('res').innerHTML = `إجمالي البيع: ${money(r.sale)} د.ل<br>ناقص الإيداع: ${money(num(v.deposit))}<br>ناقص سعر الشراء: ${money(num(v.buy))}<br>ناقص المصاريف: ${money(num(v.extra))}<h2>صافي الربح: <bdi dir="ltr">${money(r.profit)}</bdi></h2>`; };
+    $('x').oninput = update; update();
+    $('x').onsubmit = e => { e.preventDefault(); save({data: read(), stage:'done'}, 'done'); };
+  }
+  const store = sb.storage.from('kyc-docs'), dir = `${uid}/${deal.id}`, box = $('pics');
+  const files = ((await store.list(dir)).data || []).map(f => `${dir}/${f.name}`);
+  $('del').onclick = async () => {
+    if (!confirm('متأكد من حذف المعاملة؟')) return;
+    if (files.length) await store.remove(files);
+    const {error} = await sb.from('deals').delete().eq('id', deal.id);
+    if (error) return fail(error);
+    await load();
+  };
+  if (files.length) box.innerHTML = ((await store.createSignedUrls(files, 600)).data || []).map(l => `<p><img src="${esc(l.signedUrl)}" alt="مستند"></p>`).join('');
+}
+
+$('nav').onclick = e => { const t = e.target.dataset.tab; if (t) show(t); };
+$('view').onclick = e => { const c = e.target.closest('[data-open]'); if (c) open(deals.find(x => x.id === c.dataset.open)); };
+$('out').onclick = () => sb.auth.signOut();
+
+sb.auth.onAuthStateChange((event, session) => setTimeout(async () => {
+  const id = session?.user.id || null;
+  if (id === uid && event !== 'INITIAL_SESSION') return;
+  uid = id; $('nav').hidden = $('out').hidden = !id; $('msg').textContent = '';
+  if (!id) { deals = []; q = ''; $('title').textContent = 'منظومة المعاملات'; return authView(); }
+  const m = await sb.from('merchants').select('business_name').maybeSingle();
+  $('title').textContent = m.data?.business_name || 'منظومة المعاملات';
+  tab = 'home'; load();
+}, 0));
 </script>
 </body>
 </html>
