@@ -703,33 +703,49 @@ const ic = (name, cls='') => `<svg class="ico ${cls}" viewBox="0 0 24 24" aria-h
 // Database state (100% compatible with existing muamalat-v1)
 let db = { tx:[], banks:[...DEFAULT_BANKS], pin:'', auto:false, logos:{}, theme:'light' };
 let storageOk = true;
+const recovery = location.hash.includes('type=recovery');
 const sb = supabase.createClient('https://awqtirlnwavypmrqevbh.supabase.co','sb_publishable_5W1h--dQUOK965okEd-Zjg_DrWsZGLg');
 const root = document.getElementById('root');
 const stop = text => { root.innerHTML = `<div class="card" style="margin:24px"><p>${text}</p><button class="btn pri" id="again">خروج وإعادة المحاولة</button></div>`;
   document.getElementById('again').onclick = async () => { await sb.auth.signOut(); location.reload(); }; return new Promise(() => {}); };
-let session = (await sb.auth.getSession()).data.session;
-if (!session) session = await new Promise(done => {
-  root.innerHTML = `<form id="login" class="card" style="max-width:420px;margin:48px auto;display:flex;flex-direction:column;gap:12px"><h1>منظومة المعاملات</h1>
-    <div class="field"><label>البريد الإلكتروني</label><input id="em" type="email" required></div>
-    <div class="field"><label>كلمة المرور</label><input id="pw" type="password" required></div>
-    <button class="btn pri">دخول</button>
-    <div class="field"><label>اسم النشاط التجاري (للحساب الجديد)</label><input id="bz"></div>
-    <button type="button" class="btn" id="su">إنشاء حساب</button><p id="le" style="color:#b91c1c"></p></form>`;
-  document.getElementById('su').onclick = async () => {
-    const val = id => document.getElementById(id).value.trim(), msg = document.getElementById('le');
-    if (!val('em') || val('pw').length < 6 || !val('bz')) { msg.textContent = 'اكتب البريد وكلمة مرور (6 أحرف على الأقل) واسم النشاط.'; return; }
-    const {data, error} = await sb.auth.signUp({email: val('em'), password: document.getElementById('pw').value, options:{data:{business_name: val('bz')}}});
-    if (error) msg.textContent = 'تعذر إنشاء الحساب. قد يكون البريد مسجلاً من قبل.';
-    else if (data.session) done(data.session);
-    else msg.textContent = 'تحقق من بريدك لتأكيد الحساب.';
-  };
-  document.getElementById('login').onsubmit = async e => {
+const val = id => (document.getElementById(id)?.value || '').trim();
+const inp = (id, label, type) => `<div class="field"><label for="${id}">${label}</label><input id="${id}" type="${type}"></div>`;
+function authScreen(mode, done){
+  const title = {in:'تسجيل الدخول', up:'إنشاء حساب', forgot:'نسيت كلمة السر', reset:'كلمة سر جديدة'}[mode];
+  const link = (m, text) => `<button type="button" class="btn" data-mode="${m}">${text}</button>`;
+  root.innerHTML = `<form id="auth" class="card" novalidate style="max-width:420px;margin:48px auto;display:flex;flex-direction:column;gap:12px"><h1>${title}</h1>
+    ${mode !== 'reset' ? inp('em','البريد الإلكتروني','email') : ''}${mode !== 'forgot' ? inp('pw', mode === 'reset' ? 'كلمة السر الجديدة' : 'كلمة السر','password') : ''}${mode === 'up' ? inp('bz','اسم النشاط التجاري','text') : ''}
+    <button class="btn pri">${{in:'دخول', up:'إنشاء الحساب', forgot:'أرسل رابط الاستعادة', reset:'حفظ'}[mode]}</button><p id="le" role="status" style="color:#b91c1c"></p>
+    ${mode === 'in' ? link('up','ما عنديش حساب: إنشاء حساب') + link('forgot','نسيت كلمة السر؟') : mode !== 'reset' ? link('in','رجوع لتسجيل الدخول') : ''}</form>`;
+  const form = document.getElementById('auth'), say = t => document.getElementById('le').textContent = t;
+  form.querySelectorAll('[data-mode]').forEach(b => b.onclick = () => authScreen(b.dataset.mode, done));
+  form.onsubmit = async e => {
     e.preventDefault(); e.stopImmediatePropagation();
-    const {data, error} = await sb.auth.signInWithPassword({email: document.getElementById('em').value.trim(), password: document.getElementById('pw').value});
-    if (error) document.getElementById('le').textContent = 'تعذر الدخول، تأكد من البريد وكلمة المرور والإنترنت.';
-    else done(data.session);
+    const email = val('em'), password = document.getElementById('pw')?.value || '';
+    if (mode !== 'reset' && !email) return say('اكتب البريد الإلكتروني.');
+    if (mode !== 'forgot' && password.length < 6) return say('كلمة السر 6 أحرف على الأقل.');
+    if (mode === 'up' && !val('bz')) return say('اكتب اسم النشاط التجاري.');
+    say('انتظر…');
+    if (mode === 'in') {
+      const {data, error} = await sb.auth.signInWithPassword({email, password});
+      if (error) say('البريد أو كلمة السر غير صحيحة، أو تأكد من الإنترنت.'); else done(data.session);
+    } else if (mode === 'up') {
+      const {data, error} = await sb.auth.signUp({email, password, options:{data:{business_name: val('bz')}}});
+      if (error) say('تعذر إنشاء الحساب. قد يكون البريد مسجلاً من قبل.');
+      else if (data.session) done(data.session); else say('تحقق من بريدك لتأكيد الحساب.');
+    } else if (mode === 'forgot') {
+      const {error} = await sb.auth.resetPasswordForEmail(email, {redirectTo: location.origin + location.pathname});
+      say(error ? 'تعذر الإرسال. تواصل مع البائع.' : 'إن كان البريد مسجلاً فسيصلك رابط. شوف حتى البريد المزعج.');
+    } else {
+      const {error} = await sb.auth.updateUser({password});
+      if (error) say('تعذر الحفظ. اطلب رابطاً جديداً واختر كلمة سر مختلفة.');
+      else done((await sb.auth.getSession()).data.session);
+    }
   };
-});
+}
+let session = (await sb.auth.getSession()).data.session;
+if (recovery && session) session = await new Promise(done => authScreen('reset', done));
+if (!session) session = await new Promise(done => authScreen('in', done));
 const uid = session.user.id, files = sb.storage.from('kyc-docs');
 const me = await sb.from('merchants').select('active').maybeSingle();
 if (me.error) await stop('تعذر الاتصال، تأكد من الإنترنت.');
