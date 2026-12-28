@@ -712,7 +712,17 @@ if (!session) session = await new Promise(done => {
   root.innerHTML = `<form id="login" class="card" style="max-width:420px;margin:48px auto;display:flex;flex-direction:column;gap:12px"><h1>منظومة المعاملات</h1>
     <div class="field"><label>البريد الإلكتروني</label><input id="em" type="email" required></div>
     <div class="field"><label>كلمة المرور</label><input id="pw" type="password" required></div>
-    <button class="btn pri">دخول</button><p id="le" style="color:#b91c1c"></p></form>`;
+    <button class="btn pri">دخول</button>
+    <div class="field"><label>اسم النشاط التجاري (للحساب الجديد)</label><input id="bz"></div>
+    <button type="button" class="btn" id="su">إنشاء حساب</button><p id="le" style="color:#b91c1c"></p></form>`;
+  document.getElementById('su').onclick = async () => {
+    const val = id => document.getElementById(id).value.trim(), msg = document.getElementById('le');
+    if (!val('em') || val('pw').length < 6 || !val('bz')) { msg.textContent = 'اكتب البريد وكلمة مرور (6 أحرف على الأقل) واسم النشاط.'; return; }
+    const {data, error} = await sb.auth.signUp({email: val('em'), password: document.getElementById('pw').value, options:{data:{business_name: val('bz')}}});
+    if (error) msg.textContent = 'تعذر إنشاء الحساب. قد يكون البريد مسجلاً من قبل.';
+    else if (data.session) done(data.session);
+    else msg.textContent = 'تحقق من بريدك لتأكيد الحساب.';
+  };
   document.getElementById('login').onsubmit = async e => {
     e.preventDefault(); e.stopImmediatePropagation();
     const {data, error} = await sb.auth.signInWithPassword({email: document.getElementById('em').value.trim(), password: document.getElementById('pw').value});
@@ -723,7 +733,7 @@ if (!session) session = await new Promise(done => {
 const uid = session.user.id, files = sb.storage.from('kyc-docs');
 const me = await sb.from('merchants').select('active').maybeSingle();
 if (me.error) await stop('تعذر الاتصال، تأكد من الإنترنت.');
-if (!me.data?.active) await stop('هذا الحساب غير مفعّل. تواصل مع البائع.');
+if (!me.data?.active) await stop('حسابك مسجل وينتظر التفعيل. تواصل مع البائع.');
 const rows = [];
 for (let from = 0; ; from += 1000) {
   const r = await sb.from('app_rows').select('id,data').order('id',{ascending:false}).range(from, from+999);
@@ -2055,17 +2065,6 @@ setInterval(() => {
 }, 10000);
 
 render();
-async function checkSession() {
-  // غيّري كلمة supabase لو اسم المتغير عندك في الكود مختلف (مثلاً sb أو client)
-  const { data: { session } } = await supabase.auth.getSession();
-
-  if (!session) {
-    // إذا مفيش تسجيل دخول، يرجعه لصفحة الدخول
-    window.location.href = "index.html";
-  }
-}
-
-checkSession();
 })();
 </script>
 </body>
